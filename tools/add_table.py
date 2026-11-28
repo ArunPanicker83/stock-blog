@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Add the "All covered stocks" data table to the Daily Stock Market Blog page.
+"""Add the "Rated Stocks" data table to the Daily Stock Market Blog page.
 
 A sortable, filterable table across all three exchanges with view tabs
 (Overview / Performance / Analysts), exchange tabs, industry / rating / size /
@@ -59,7 +59,7 @@ CSS = MARK + """
 """
 
 HTML = """<section class="band tblsec" id="table" aria-labelledby="tT"><div class="in">
-<div class="th1"><h2 id="tT">All covered stocks</h2><p class="sub" id="tcount"></p></div>
+<div class="th1"><h2 id="tT">Rated Stocks</h2><p class="sub" id="tcount"></p></div>
 <div class="tctl" role="group" aria-label="Table filters">
 <div class="chips" id="tex" role="tablist" aria-label="Exchange"></div>
 <label class="vh" for="tq">Filter by name or symbol</label><input id="tq" type="search" placeholder="Filter by name or symbol" autocomplete="off">

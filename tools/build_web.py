@@ -27,10 +27,10 @@ from seo_pages import generate as seo_generate
 SITE = "https://investpulse.uk/"
 
 SCREENER = """<section class="in scr" id="screener" aria-labelledby="scrT">
-<h2 id="scrT">Global Stock Overview</h2>
-<p class="sub">Every listed stock, with live prices, % change today, market cap and sector. Sort by any column. Provided by TradingView; the US view covers NASDAQ and NYSE.</p>
-<div class="scrbar" role="tablist" aria-label="Global Stock Overview market"><button type="button" role="tab" data-mk="america" aria-selected="true">United States</button><button type="button" role="tab" data-mk="uk" aria-selected="false">United Kingdom (LSE)</button><button type="button" role="tab" data-mk="india" aria-selected="false">India (NSE/BSE)</button></div>
-<div class="scrbox" id="scrBox"><div class="scrgate"><p><b>Global Stock Overview is provided by TradingView.</b> Loading it connects your browser to TradingView, Inc. (USA), which receives your IP address and may store cookies. Nothing is loaded until you click. <a href="datenschutz.html#tradingview">Privacy details</a></p><button type="button" class="scrgo" id="scrGo">Load Global Stock Overview</button></div></div>
+<h2 id="scrT">Market Explorer</h2>
+<p class="sub">Every listed company with sector, market cap, employees, valuation and live prices. Sort by any column. Provided by TradingView; the US view covers NASDAQ and NYSE.</p>
+<div class="scrbar" role="tablist" aria-label="Market Explorer market"><button type="button" role="tab" data-mk="america" aria-selected="true">United States</button><button type="button" role="tab" data-mk="uk" aria-selected="false">United Kingdom (LSE)</button><button type="button" role="tab" data-mk="india" aria-selected="false">India (NSE/BSE)</button></div>
+<div class="scrbox" id="scrBox"><div class="scrgate"><p><b>Market Explorer is provided by TradingView.</b> Loading it connects your browser to TradingView, Inc. (USA), which receives your IP address and may store cookies. Nothing is loaded until you click. <a href="datenschutz.html#tradingview">Privacy details</a></p><button type="button" class="scrgo" id="scrGo">Load Market Explorer</button></div></div>
 </section>"""
 
 SCREENER_CSS = (".scr{padding-block:36px 8px;border-top:1px solid var(--line);margin-top:28px}"

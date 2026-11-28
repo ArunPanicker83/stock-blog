@@ -89,6 +89,8 @@ CSS = MARK + r"""
 .topbar .fbox input{color:#0b0f1a}.topbar .fbox select{background:#eef2ff;color:#0b0f1a}
 .topbar .sbtn{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:#fff}
 .view[data-view=home] .strip{border-top:1px solid rgba(255,255,255,.06)}
+/* watchlist switched off for now */
+.star,#seg button[data-c="watch"]{display:none!important}
 .vband{padding-top:30px;padding-bottom:30px}
 .vband .in{display:block}
 .vband h1{font-size:clamp(28px,4vw,42px)}
@@ -137,13 +139,13 @@ JS = r"""
  const svg=k=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+IC[k]+'</svg>';
  const $=s=>document.querySelector(s);
  const hasScr=!!document.getElementById('screener');const site=!!document.querySelector('.legal');
- const TITLES={home:"Home",markets:"Markets",stocks:"All stocks",screener:"Global Stock Overview",watchlist:"Watchlist",archive:"Archive",about:"About & sources"};
+ const TITLES={home:"Home",markets:"Markets",stocks:"Rated Stocks",screener:"Market Explorer",watchlist:"Watchlist",archive:"Archive",about:"About & sources"};
 
  /* build the shell and move the existing sections into views */
  const app=document.createElement('div');app.className='app';
  try{if(localStorage.getItem('ipulse-mini')==='1')app.classList.add('mini');}catch(_){}
- const items=[["home","#home","Home","home"],["markets","#"+state.tab,"Markets","mk"],["stocks","#stocks","All stocks","st"]]
-  .concat(hasScr?[["screener","#screener","Global Stock Overview","sc"]]:[["ext","https://investpulse.uk/#screener","Global Stock Overview ↗","sc"]]).concat([["watchlist","#watchlist","Watchlist","wl"],["archive","#archive","Archive","ar"],["about","#about","About & sources","ab"]]);
+ const items=[["home","#home","Home","home"],["markets","#"+state.tab,"Markets","mk"],["stocks","#stocks","Rated Stocks","st"]]
+  .concat(hasScr?[["screener","#screener","Market Explorer","sc"]]:[["ext","https://investpulse.uk/#screener","Market Explorer ↗","sc"]]).concat([["archive","#archive","Archive","ar"],["about","#about","About & sources","ab"]]);
  app.innerHTML='<aside class="sidenav" aria-label="Sections"><a class="brand" href="#home"><i>'+svg('mk').replace('aria-hidden','style="width:18px;height:18px;stroke:#5eead4" aria-hidden')+'</i><b>InvestPulse</b></a>'+
   items.map(i=>'<a class="nv" data-nav="'+i[0]+'" href="'+i[1]+'" title="'+i[2]+'"'+(/^https?:/.test(i[1])?' target="_blank" rel="noopener"':'')+'>'+svg(i[3])+'<span class="lbl">'+i[2]+'</span></a>'+(i[0]==="markets"?'<div class="nsub" id="nsub"></div>':'')).join("")+
   (site?'<a class="nv" href="stock/" title="Stock pages">'+svg('sp')+'<span class="lbl">Stock pages</span></a>':'')+
@@ -163,7 +165,6 @@ JS = r"""
  mkView('stocks',[document.getElementById('table')]);
  if(hasScr)mkView('screener',[document.getElementById('screener')],true);
  const wlv=document.createElement('section');wlv.className='in wlv';wlv.innerHTML='<div class="vhead"><h2>Watchlist</h2><p>Stocks you starred, across all three markets. Saved in this browser only.</p></div><div id="wlcards"></div>';
- mkView('watchlist',[wlv],true);
  mkView('archive',[document.querySelector('section.arch')],true);
  const ft=document.querySelector('body > footer');mkView('about',[ft]);
  if(oldMain&&!oldMain.children.length)oldMain.remove();
@@ -206,10 +207,10 @@ JS = r"""
 
  /* phone: bottom tab bar + "More" sheet */
  const bb=document.createElement('nav');bb.className='bbar';bb.setAttribute('aria-label','Sections');
- bb.innerHTML='<a href="#home" data-nav="home">'+svg('home')+'Home</a><a href="#'+state.tab+'" data-nav="markets" id="bbmk">'+svg('mk')+'Markets</a><a href="#stocks" data-nav="stocks">'+svg('st')+'Stocks</a><a href="#watchlist" data-nav="watchlist">'+svg('wl')+'Watchlist</a><button type="button" id="bbmore" data-nav="more" aria-haspopup="dialog">'+svg('mo')+'More</button>';
+ bb.innerHTML='<a href="#home" data-nav="home">'+svg('home')+'Home</a><a href="#'+state.tab+'" data-nav="markets" id="bbmk">'+svg('mk')+'Markets</a><a href="#stocks" data-nav="stocks">'+svg('st')+'Rated</a>'+(hasScr?'<a href="#screener" data-nav="screener">'+svg('sc')+'Explorer</a>':'<a href="https://investpulse.uk/#screener" target="_blank" rel="noopener">'+svg('sc')+'Explorer ↗</a>')+'<button type="button" id="bbmore" data-nav="more" aria-haspopup="dialog">'+svg('mo')+'More</button>';
  document.body.appendChild(bb);
  const sh=document.createElement('div');sh.className='sheet';sh.hidden=true;sh.setAttribute('role','dialog');sh.setAttribute('aria-label','More sections');
- sh.innerHTML='<div class="pn"><div class="grab"></div>'+(hasScr?'<a href="#screener">'+svg('sc')+'Global Stock Overview</a>':'<a href="https://investpulse.uk/#screener" target="_blank" rel="noopener">'+svg('sc')+'Global Stock Overview ↗</a>')+'<a href="#archive">'+svg('ar')+'Archive</a>'+(site?'<a href="stock/">'+svg('sp')+'Stock pages</a>':'')+'<a href="#about">'+svg('ab')+'About & sources</a></div>';
+ sh.innerHTML='<div class="pn"><div class="grab"></div>'+'<a href="#archive">'+svg('ar')+'Archive</a>'+(site?'<a href="stock/">'+svg('sp')+'Stock pages</a>':'')+'<a href="#about">'+svg('ab')+'About & sources</a></div>';
  document.body.appendChild(sh);
  document.getElementById('bbmore').addEventListener('click',()=>{sh.hidden=false;});
  sh.addEventListener('click',e=>{if(e.target===sh||e.target.closest('a'))sh.hidden=true;});
@@ -237,8 +238,8 @@ JS = r"""
  drawHome();drawSub();route();setInterval(()=>{drawSub();if(cur==="home")drawHome();},60000);
 })();
 /* layout:v2 — dark title banner on every section */
-(function(){const B={stocks:["NASDAQ · LSE · NSE/BSE","All covered stocks","Sort, filter and compare every stock with analyst coverage."],
- screener:["US · UK · India","Global Stock Overview","Every listed stock in the US, UK and India with live prices, market cap and sector. Provided by TradingView."],
+(function(){const B={stocks:["NASDAQ · LSE · NSE/BSE","Rated Stocks","Sort, filter and compare every stock with analyst coverage."],
+ screener:["US · UK · India","Market Explorer","Every listed company in the US, UK and India: sector, market cap, employees, valuation and live prices. Provided by TradingView."],
  watchlist:["Your stocks","Watchlist","The stocks you starred, saved in this browser only."],
  archive:["Past days","Archive","The last 30 trading days, newest first."],
  about:["InvestPulse","About & sources","Where the data comes from, how ratings are counted, and legal notes."],
