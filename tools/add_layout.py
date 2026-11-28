@@ -89,6 +89,9 @@ CSS = MARK + r"""
 .topbar .fbox input{color:#0b0f1a}.topbar .fbox select{background:#eef2ff;color:#0b0f1a}
 .topbar .sbtn{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:#fff}
 .view[data-view=home] .strip{border-top:1px solid rgba(255,255,255,.06)}
+.dataline{font-size:13px;color:#b9c2dc;margin:-4px 0 10px}
+/* stock search removed from the top bar */
+.topbar .find,.topbar .sbtn{display:none!important}
 /* watchlist switched off for now */
 .star,#seg button[data-c="watch"]{display:none!important}
 .vband{padding-top:30px;padding-bottom:30px}
@@ -237,6 +240,12 @@ JS = r"""
  document.addEventListener('click',e=>{if(e.target.closest('[data-w]')&&cur==="watchlist")setTimeout(drawWatch,0);});
  drawHome();drawSub();route();setInterval(()=>{drawSub();if(cur==="home")drawHome();},60000);
 })();
+/* layout:v3 — live date and time on Home */
+(function(){const dl=document.getElementById('dateline');if(!dl||!t)return;
+ const sub=document.createElement('div');sub.className='dataline';sub.textContent='Market data from '+(t.label||t.date);dl.after(sub);
+ function tick(){const n=new Date();let tz='';try{tz=new Intl.DateTimeFormat('en-GB',{timeZoneName:'short'}).formatToParts(n).find(x=>x.type==='timeZoneName').value;}catch(_){}
+  dl.textContent=n.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' · '+n.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})+(tz?' '+tz:'');}
+ tick();setInterval(tick,15000);})();
 /* layout:v2 — dark title banner on every section */
 (function(){const B={stocks:["NASDAQ · LSE · NSE/BSE","Rated Stocks","Sort, filter and compare every stock with analyst coverage."],
  screener:["US · UK · India","Market Explorer","Every listed company in the US, UK and India: sector, market cap, employees, valuation and live prices. Provided by TradingView."],

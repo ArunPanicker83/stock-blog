@@ -138,6 +138,7 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
 .rel a{display:block;border:1px solid var(--line);border-radius:10px;padding:12px 14px;text-decoration:none;color:var(--ink);background:var(--card)}
 .rel a:hover{border-color:var(--accent)}.rel b{display:block}.rel span{font-size:13px;color:var(--muted)}
 .dir h2{margin-top:28px}.dir ul{list-style:none;padding:0;margin:0;columns:3 240px;column-gap:24px}.dir li{break-inside:avoid;padding:5px 0;border-bottom:1px solid var(--line)}.dir li a{text-decoration:none;font-weight:600}.dir li span{color:var(--muted);font-size:14px}
+.news{display:grid;gap:10px}.news article{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--card)}.news a{text-decoration:none;color:var(--ink)}.news a:hover b{text-decoration:underline}.news b{font:600 16px/1.35 "Space Grotesk",system-ui,sans-serif}.news p{margin:4px 0;font-size:15px}.news span{font-size:13px;color:var(--muted)}
 .note{font-size:14px;color:var(--muted);border-left:3px solid var(--line);padding-left:12px;margin-top:20px}
 footer{margin-top:48px;background:var(--zone);border-top:1px solid var(--line);padding-block:24px 32px;font-size:14px;color:var(--muted)}
 footer .in{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}footer b{color:var(--ink)}footer nav{display:flex;gap:16px}
@@ -170,7 +171,7 @@ def head(title, desc, url, depth, extra=""):
 {extra}</head>
 <body>
 <header class="top band"><div class="in"><a class="brand" href="{r}">{BRAND}</a>
-<nav class="nav" aria-label="Main"><a href="{r}#home">Home</a><a href="{r}#us">Markets</a><a href="{r}#stocks">Rated Stocks</a><a href="{r}#screener">Market Explorer</a><a href="{r}stock/">Stock pages</a></nav></div></header>
+<nav class="nav" aria-label="Main"><a href="{r}#home">Home</a><a href="{r}#news">News</a><a href="{r}#us">Markets</a><a href="{r}#stocks">Rated Stocks</a><a href="{r}#screener">Market Explorer</a><a href="{r}stock/">Stock pages</a></nav></div></header>
 <main class="band"><div class="in">
 """
 
@@ -180,7 +181,7 @@ def foot(depth):
     return f"""</div></main>
 <footer class="band"><div class="in"><p><b>Aggregated analyst ratings for information only — not investment advice.</b><br>Data may be delayed, incomplete or contain errors. Ratings are third-party analyst opinions.</p>
 <nav aria-label="Legal"><a href="{r}impressum.html">Impressum</a><a href="{r}datenschutz.html">Privacy</a></nav></div></footer>
-<nav class="bbar" aria-label="Sections"><a href="{r}#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>Home</a><a href="{r}#us"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l5-6 4 4 8-9"/><path d="M14 6h6v6"/></svg>Markets</a><a href="{r}#stocks"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></svg>Rated</a><a href="{r}#screener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M8 11h6M11 8v6"/></svg>Explorer</a><a href="{r}stock/" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>Stock pages</a></nav>
+<nav class="bbar" aria-label="Sections"><a href="{r}#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>Home</a><a href="{r}#news"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/></svg>News</a><a href="{r}#us"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l5-6 4 4 8-9"/><path d="M14 6h6v6"/></svg>Markets</a><a href="{r}#stocks"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></svg>Rated</a><a href="{r}stock/" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>Stock pages</a></nav>
 </body>
 </html>
 """
@@ -199,7 +200,7 @@ def collect(data):
     return latest, hist
 
 
-def stock_page(k, latest, hist, today):
+def stock_page(k, latest, hist, today, news=()):
     day, m, s = latest[k]
     mid, t = k
     sl = slug(mid, t)
@@ -266,6 +267,15 @@ def stock_page(k, latest, hist, today):
             o.append(f'<tr><td>{esc(d.get("label", d["date"]))}</td><td>{esc(CN.get(x.get("cat"), x.get("cat")))}</td><td class="r">{esc(x.get("p", "–"))}</td><td class="r {cls(x.get("c"))}">{pct(x.get("c"))}</td></tr>')
         o.append("</tbody></table></div>")
 
+    rel_news = [n for n in news if [mid, t] in (n.get("tk") or [])][:6]
+    if rel_news:
+        o.append('<h2>Related news</h2><div class="news">')
+        for n in rel_news:
+            when = str(n.get("t", ""))[:10]
+            o.append(f'<article><a href="{esc(n.get("u"))}" rel="noopener" target="_blank"><b>{esc(n.get("h"))}</b></a>'
+                     f'<p>{esc(n.get("s"))}</p><span>{esc(n.get("src"))} · {esc(when)}</span></article>')
+        o.append("</div>")
+
     links = []
     if s.get("ir"):
         links.append(f'<a href="{esc(s["ir"])}" rel="noopener" target="_blank">Company investor relations</a>')
@@ -310,12 +320,13 @@ def generate(page_html, outdir):
     data = json.loads(m.group(1))
     today = data["days"][0]
     latest, hist = collect(data)
+    news = sorted([n for n in (data.get("news") or []) if n.get("h") and n.get("u")], key=lambda n: n.get("t", ""), reverse=True)
     os.makedirs(os.path.join(outdir, "assets"), exist_ok=True)
     css = CSS.replace('@import url("../fonts/fonts.css");\n', "")
     open(os.path.join(outdir, "assets", "stock.css"), "w", encoding="utf-8").write(css)
     urls = [(SITE, "daily", "1.0"), (SITE + "stock/", "daily", "0.8")]
     for k in latest:
-        sl, page = stock_page(k, latest, hist, today)
+        sl, page = stock_page(k, latest, hist, today, news)
         d = os.path.join(outdir, "stock", sl)
         os.makedirs(d, exist_ok=True)
         open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(page)

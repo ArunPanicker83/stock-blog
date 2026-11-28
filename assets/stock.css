@@ -37,6 +37,7 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
 .rel a{display:block;border:1px solid var(--line);border-radius:10px;padding:12px 14px;text-decoration:none;color:var(--ink);background:var(--card)}
 .rel a:hover{border-color:var(--accent)}.rel b{display:block}.rel span{font-size:13px;color:var(--muted)}
 .dir h2{margin-top:28px}.dir ul{list-style:none;padding:0;margin:0;columns:3 240px;column-gap:24px}.dir li{break-inside:avoid;padding:5px 0;border-bottom:1px solid var(--line)}.dir li a{text-decoration:none;font-weight:600}.dir li span{color:var(--muted);font-size:14px}
+.news{display:grid;gap:10px}.news article{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--card)}.news a{text-decoration:none;color:var(--ink)}.news a:hover b{text-decoration:underline}.news b{font:600 16px/1.35 "Space Grotesk",system-ui,sans-serif}.news p{margin:4px 0;font-size:15px}.news span{font-size:13px;color:var(--muted)}
 .note{font-size:14px;color:var(--muted);border-left:3px solid var(--line);padding-left:12px;margin-top:20px}
 footer{margin-top:48px;background:var(--zone);border-top:1px solid var(--line);padding-block:24px 32px;font-size:14px;color:var(--muted)}
 footer .in{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}footer b{color:var(--ink)}footer nav{display:flex;gap:16px}
