@@ -141,6 +141,8 @@ def build(src, dst):
     s = must_replace(
         s,
         '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">',
+        '<link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>\n'
+        '<link rel="preload" href="fonts/space-grotesk-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>\n'
         '<link rel="stylesheet" href="fonts/fonts.css">\n'
         '<link rel="icon" href="favicon.svg" type="image/svg+xml">\n'
         '<link rel="manifest" href="manifest.webmanifest">\n'
@@ -176,7 +178,7 @@ def build(src, dst):
         '<footer class="band"><div class="in fgrid" id="footer"></div>'
         '<div class="in legal"><p>Data may be delayed, incomplete or contain errors. Ratings are third-party analyst '
         'opinions, collected for information only, not a recommendation to buy or sell any security.</p>'
-        '<nav aria-label="Legal"><a href="stock/">Stock pages</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Privacy</a></nav></div></footer>',
+        '<nav aria-label="Legal"><a href="news/">News archive</a><a href="stock/">Stock pages</a><a href="about/">About</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Privacy</a></nav></div></footer>',
         "footer",
     )
 

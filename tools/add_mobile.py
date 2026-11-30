@@ -90,7 +90,7 @@ NEWS_JS = r"""const LASTSEEN=(()=>{let v=0;try{v=+localStorage.getItem('ipulse-s
  const SHARE_SVG='""" + SHARE_SVG + r"""';
  function toast(m){let t=document.getElementById('toast');if(!t){t=document.createElement('div');t.id='toast';t.className='toast';t.setAttribute('role','status');document.body.appendChild(t);}
   t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2200);}
- function shareUrl(n){return 'https://investpulse.uk/?s='+encodeURIComponent(n.id)+'#news';}
+ function shareUrl(n){return 'https://investpulse.uk/news/'+String(n.id).toLowerCase().replace(/[^a-z0-9-]+/g,'-').replace(/^-+|-+$/g,'')+'/';}
  document.addEventListener('click',e=>{const b=e.target.closest('.nshare');if(b){e.preventDefault();const n=NEWS.find(x=>String(x.id)===b.dataset.share);if(!n)return;const u=shareUrl(n);
    if(navigator.share){navigator.share({title:n.h,text:n.h+' · InvestPulse',url:u}).catch(()=>{});}
    else if(navigator.clipboard){navigator.clipboard.writeText(u).then(()=>toast('Link copied'),()=>toast(u));}else toast(u);return;}

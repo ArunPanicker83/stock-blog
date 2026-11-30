@@ -17,6 +17,9 @@ import os
 import re
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import news_pages  # noqa: E402
+
 SITE = "https://investpulse.uk/"
 BRAND = "InvestPulse"
 EXN = {"us": "NASDAQ", "uk": "LSE", "in": "NSE/BSE"}
@@ -148,7 +151,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-betwe
 """
 
 
-def head(title, desc, url, depth, extra=""):
+def head(title, desc, url, depth, extra="", image=None, og_type="website"):
     r = "../" * depth
     return f"""<!doctype html>
 <html lang="en">
@@ -161,27 +164,34 @@ def head(title, desc, url, depth, extra=""):
 <link rel="icon" href="{r}favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{r}fonts/fonts.css">
 <link rel="stylesheet" href="{r}assets/stock.css">
-<meta property="og:type" content="website">
+<meta property="og:type" content="{og_type}">
 <meta property="og:site_name" content="{BRAND}">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{esc(url)}">
-<meta property="og:image" content="{SITE}og.png">
+<meta property="og:image" content="{esc(image or SITE + "og.png")}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="robots" content="max-image-preview:large">
+<link rel="manifest" href="{r}manifest.webmanifest">
+<meta name="theme-color" content="#0b1022">
 <meta name="twitter:card" content="summary_large_image">
 {extra}</head>
 <body>
 <header class="top band"><div class="in"><a class="brand" href="{r}">{BRAND}</a>
-<nav class="nav" aria-label="Main"><a href="{r}#home">Home</a><a href="{r}#news">News</a><a href="{r}#us">Markets</a><a href="{r}#screener">Market Explorer</a><a href="{r}stock/">Stock pages</a></nav></div></header>
+<nav class="nav" aria-label="Main"><a href="{r}#home">Home</a><a href="{r}news/">News</a><a href="{r}#us">Markets</a><a href="{r}#screener">Market Explorer</a><a href="{r}stock/">Stock pages</a></nav></div></header>
 <main class="band"><div class="in">
 """
 
 
-def foot(depth):
+def foot(depth, cur="stock"):
     r = "../" * depth
+    a_s = ' aria-current="page"' if cur == "stock" else ""
+    a_n = ' aria-current="page"' if cur == "news" else ""
     return f"""</div></main>
 <footer class="band"><div class="in"><p><b>Aggregated analyst ratings for information only — not investment advice.</b><br>Data may be delayed, incomplete or contain errors. Ratings are third-party analyst opinions.</p>
-<nav aria-label="Legal"><a href="{r}impressum.html">Impressum</a><a href="{r}datenschutz.html">Privacy</a></nav></div></footer>
-<nav class="bbar" aria-label="Sections"><a href="{r}#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>Home</a><a href="{r}#news"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/></svg>News</a><a href="{r}#us"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l5-6 4 4 8-9"/><path d="M14 6h6v6"/></svg>Markets</a><a href="{r}#screener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M8 11h6M11 8v6"/></svg>Explorer</a><a href="{r}stock/" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>Stock pages</a></nav>
+<nav aria-label="Legal"><a href="{r}news/">News archive</a><a href="{r}stock/">Stock pages</a><a href="{r}about/">About</a><a href="{r}impressum.html">Impressum</a><a href="{r}datenschutz.html">Privacy</a></nav></div></footer>
+<nav class="bbar" aria-label="Sections"><a href="{r}#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>Home</a><a href="{r}news/"{a_n}><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/></svg>News</a><a href="{r}#us"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l5-6 4 4 8-9"/><path d="M14 6h6v6"/></svg>Markets</a><a href="{r}#screener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M8 11h6M11 8v6"/></svg>Explorer</a><a href="{r}stock/"{a_s}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>Stock pages</a></nav>
 </body>
 </html>
 """
@@ -272,8 +282,9 @@ def stock_page(k, latest, hist, today, news=()):
         o.append('<h2>Related news</h2><div class="news">')
         for n in rel_news:
             when = str(n.get("t", ""))[:10]
-            o.append(f'<article><a href="{esc(n.get("u"))}" rel="noopener" target="_blank"><b>{esc(n.get("h"))}</b></a>'
-                     f'<p>{esc(n.get("s"))}</p><span>{esc(n.get("src"))} · {esc(when)}</span></article>')
+            nid = re.sub(r"[^a-z0-9-]+", "-", str(n.get("id") or "").lower()).strip("-")
+            o.append(f'<article><a href="../../news/{nid}/"><b>{esc(n.get("h"))}</b></a>'
+                     f'<p>{esc(n.get("s"))}</p><span>{esc(n.get("src"))} · {esc(when)} · <a href="{esc(n.get("u"))}" rel="noopener" target="_blank">Source ↗</a></span></article>')
         o.append("</div>")
 
     links = []
@@ -332,14 +343,18 @@ def generate(page_html, outdir):
         open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(page)
         urls.append((f"{SITE}stock/{sl}/", "daily", "0.7"))
     open(os.path.join(outdir, "stock", "index.html"), "w", encoding="utf-8").write(directory(latest, today))
+    open(os.path.join(outdir, "assets", "stock.css"), "a", encoding="utf-8").write(news_pages.NEWS_CSS)
+    nurls, n_news = news_pages.generate_news(data, outdir, sys.modules[__name__])
     urls += [(SITE + "impressum.html", "yearly", "0.1"), (SITE + "datenschutz.html", "yearly", "0.1")]
     lm = today["date"]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for u, f, p in urls:
         sm.append(f"<url><loc>{esc(u)}</loc><lastmod>{lm}</lastmod><changefreq>{f}</changefreq><priority>{p}</priority></url>")
+    for u, f, p, d in nurls:
+        sm.append(f"<url><loc>{esc(u)}</loc>" + (f"<lastmod>{d}</lastmod>" if d else "") + f"<changefreq>{f}</changefreq><priority>{p}</priority></url>")
     sm.append("</urlset>")
     open(os.path.join(outdir, "sitemap.xml"), "w", encoding="utf-8").write("\n".join(sm) + "\n")
-    open(os.path.join(outdir, "robots.txt"), "w", encoding="utf-8").write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n")
+    open(os.path.join(outdir, "robots.txt"), "w", encoding="utf-8").write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\nSitemap: {SITE}news-sitemap.xml\n")
     return len(latest)
 
 
@@ -347,4 +362,4 @@ if __name__ == "__main__":
     if len(sys.argv) != 3:
         sys.exit(__doc__)
     n = generate(open(sys.argv[1], encoding="utf-8").read(), sys.argv[2])
-    print(f"seo_pages: {n} stock pages written")
+    print(f"seo_pages: {n} stock pages + news pages written")
