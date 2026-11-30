@@ -171,7 +171,7 @@ def head(title, desc, url, depth, extra=""):
 {extra}</head>
 <body>
 <header class="top band"><div class="in"><a class="brand" href="{r}">{BRAND}</a>
-<nav class="nav" aria-label="Main"><a href="{r}#home">Home</a><a href="{r}#news">News</a><a href="{r}#us">Markets</a><a href="{r}#stocks">Rated Stocks</a><a href="{r}#screener">Market Explorer</a><a href="{r}stock/">Stock pages</a></nav></div></header>
+<nav class="nav" aria-label="Main"><a href="{r}#home">Home</a><a href="{r}#news">News</a><a href="{r}#us">Markets</a><a href="{r}#screener">Market Explorer</a><a href="{r}stock/">Stock pages</a></nav></div></header>
 <main class="band"><div class="in">
 """
 
@@ -181,7 +181,7 @@ def foot(depth):
     return f"""</div></main>
 <footer class="band"><div class="in"><p><b>Aggregated analyst ratings for information only — not investment advice.</b><br>Data may be delayed, incomplete or contain errors. Ratings are third-party analyst opinions.</p>
 <nav aria-label="Legal"><a href="{r}impressum.html">Impressum</a><a href="{r}datenschutz.html">Privacy</a></nav></div></footer>
-<nav class="bbar" aria-label="Sections"><a href="{r}#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>Home</a><a href="{r}#news"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/></svg>News</a><a href="{r}#us"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l5-6 4 4 8-9"/><path d="M14 6h6v6"/></svg>Markets</a><a href="{r}#stocks"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></svg>Rated</a><a href="{r}stock/" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>Stock pages</a></nav>
+<nav class="bbar" aria-label="Sections"><a href="{r}#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>Home</a><a href="{r}#news"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/></svg>News</a><a href="{r}#us"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l5-6 4 4 8-9"/><path d="M14 6h6v6"/></svg>Markets</a><a href="{r}#screener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M8 11h6M11 8v6"/></svg>Explorer</a><a href="{r}stock/" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>Stock pages</a></nav>
 </body>
 </html>
 """
@@ -220,7 +220,7 @@ def stock_page(k, latest, hist, today, news=()):
         {"@type": "ListItem", "position": 2, "name": "Stock pages", "item": SITE + "stock/"},
         {"@type": "ListItem", "position": 3, "name": f"{s['n']} ({t})", "item": url}]}
     o = [head(title, desc, url, 2, f'<script type="application/ld+json">{json.dumps(ld)}</script>\n')]
-    o.append(f'<p class="crumbs"><a href="../../">Markets</a> › <a href="../../?ex={mid}#table">{EXN[mid]}</a> › {esc(t)}</p>')
+    o.append(f'<p class="crumbs"><a href="../../">Markets</a> › <a href="../../#{mid}">{EXN[mid]}</a> › {esc(t)}</p>')
     o.append(f'<h1>{esc(s["n"])}<small>{esc(EXN[mid])}: {esc(t)}</small></h1>')
     o.append('<div class="meta">' + "".join(f'<span class="tag">{esc(x)}</span>' for x in
              [EXFULL[mid], s.get("ind")] if x) + "</div>")
@@ -281,7 +281,7 @@ def stock_page(k, latest, hist, today, news=()):
         links.append(f'<a href="{esc(s["ir"])}" rel="noopener" target="_blank">Company investor relations</a>')
     if s.get("src"):
         links.append(f'<a href="{esc(s["src"])}" rel="noopener nofollow" target="_blank">Rating source</a>')
-    links.append(f'<a href="../../?ex={mid}#table">All {EXN[mid]} stocks</a>')
+    links.append(f'<a href="../../#{mid}">{EXN[mid]} market today</a>')
     o.append('<div class="links">' + "".join(links) + "</div>")
 
     if s.get("ind"):
