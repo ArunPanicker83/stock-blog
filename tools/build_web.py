@@ -111,6 +111,23 @@ bar.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)
 </script>"""
 
 
+INSTALL_JS = """<script>
+/* Add to Home Screen: offline support + "Install the app" entry in the phone More menu */
+(function(){if('serviceWorker' in navigator)window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){});});
+ var standalone=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone;if(standalone)return;
+ var ev=null,ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+ window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();ev=e;});
+ function add(){var pn=document.querySelector('.sheet .pn');if(!pn||pn.querySelector('.inst'))return;var a=document.createElement('a');a.href='#';a.className='inst';
+  a.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 7v8M8.5 11.5L12 15l3.5-3.5"/></svg>Install the app';
+  a.addEventListener('click',function(e){e.preventDefault();var sh=document.querySelector('.sheet');if(ev){ev.prompt();ev=null;if(sh)sh.hidden=true;return;}
+   var m=ios?'Tap the Share button in Safari, then \u201cAdd to Home Screen\u201d.':'Open your browser menu (\u22ee), then \u201cInstall app\u201d or \u201cAdd to Home screen\u201d.';
+   var t=document.getElementById('toast');if(!t){t=document.createElement('div');t.id='toast';t.className='toast';document.body.appendChild(t);}
+   t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('on');},5000);if(sh)sh.hidden=true;});
+  pn.insertBefore(a,pn.querySelector('.grab').nextSibling);}
+ if(document.readyState!=='loading')add();else document.addEventListener('DOMContentLoaded',add);setTimeout(add,500);})();
+</script>"""
+
+
 def must_replace(s, old, new, what):
     if old not in s:
         sys.exit(f"build_web: pattern not found ({what}); page structure changed")
@@ -126,6 +143,13 @@ def build(src, dst):
         '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">',
         '<link rel="stylesheet" href="fonts/fonts.css">\n'
         '<link rel="icon" href="favicon.svg" type="image/svg+xml">\n'
+        '<link rel="manifest" href="manifest.webmanifest">\n'
+        '<link rel="apple-touch-icon" href="icons/icon-180.png">\n'
+        '<meta name="theme-color" content="#0b1022">\n'
+        '<meta name="apple-mobile-web-app-capable" content="yes">\n'
+        '<meta name="mobile-web-app-capable" content="yes">\n'
+        '<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">\n'
+        '<meta name="apple-mobile-web-app-title" content="InvestPulse">\n'
         f'<link rel="canonical" href="{SITE}">',
         "Google Fonts stylesheet",
     )
@@ -190,6 +214,7 @@ def build(src, dst):
     i = s.index("</style>", s.index(".tabs{"))
     s = s[:i] + SCREENER_CSS + s[i:]
     s = must_replace(s, "</body>", SCREENER_JS + "\n</body>", "body end") if "</body>" in s else s + SCREENER_JS
+    s = must_replace(s, "</body>", INSTALL_JS + "\n</body>", "body end (install)") if "</body>" in s else s + INSTALL_JS
     s = add_fallback(s)
 
     if "fonts.googleapis" in s or "s2/favicons" in s:

@@ -9,9 +9,17 @@
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "InvestPulse", "url": "https://investpulse.uk/", "description": "Daily analyst consensus, price targets and index moves for the biggest NASDAQ, London Stock Exchange and NSE/BSE stocks, in plain English. Updated every weekday."}</script>
 </head><body>
+<script>try{window.__ipS=new URLSearchParams(location.search).get('s')}catch(_){}</script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="theme-color" content="#0b1022">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="InvestPulse">
 <link rel="canonical" href="https://investpulse.uk/">
 <style>
 /* VOICE work: a public market brief, read like a newspaper's markets page
@@ -467,6 +475,68 @@ dialog::backdrop{background:rgba(8,12,30,.55)}
 .tli{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:4px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--zone)}
 .tli:hover{border-color:var(--accent)}.tli:focus-visible{outline:2px solid var(--accent)}
 .tli b{font:600 16px/1.3 var(--fd)}.tli span{font-size:12.5px;color:var(--muted)}
+/* mobile:v1 */
+.nshare{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:5px;font:600 13px var(--ft);color:var(--accent);border:1px solid var(--line);border-radius:999px;padding:4px 10px;margin-left:auto}
+.nshare svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nshare:hover{border-color:var(--accent)}.nshare:focus-visible{outline:2px solid var(--accent)}
+.newb{font:700 11px var(--ft);text-transform:uppercase;letter-spacing:.04em;border-radius:5px;padding:2px 7px;background:var(--upbg);color:var(--up)}
+.ni.hl{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);opacity:0;z-index:60;background:#0d1430;color:#fff;border:1px solid #4f46e5;border-radius:999px;padding:10px 18px;font:600 14px var(--ft);pointer-events:none;transition:opacity .2s,transform .2s}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.mstrip{display:none}
+@media(max-width:900px){
+ .toast{bottom:calc(86px + env(safe-area-inset-bottom,0px))}
+ /* Home: compact header + new order */
+ .view[data-view=home]:not([hidden]){display:flex;flex-direction:column}
+ .view[data-view=home]>.zone{order:5}
+ .view[data-view=home] .strip{padding-top:14px;padding-bottom:14px}
+ .view[data-view=home] .strip .eyebrow,.view[data-view=home] .strip h1{display:none}
+ .view[data-view=home] .strip .in{gap:0}
+ .view[data-view=home] #dateline{font-size:15px}
+ .view[data-view=home] .dataline{margin:2px 0 0;font-size:12.5px}
+ /* market strip */
+ .mstrip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:16px;padding:14px 16px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .mstrip::-webkit-scrollbar{display:none}
+ .msc{flex:0 0 auto;min-width:148px;scroll-snap-align:start;display:grid;gap:3px;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 14px}
+ .msc:active{transform:scale(.98)}
+ .msc .t{display:flex;align-items:center;gap:7px;font:600 15px var(--fd)}
+ .msc .p{font:700 22px var(--fd);letter-spacing:-.01em}
+ .msc .s{font-size:12px;color:var(--muted);white-space:nowrap}
+ .msc.open{border-color:color-mix(in srgb,var(--up) 55%,var(--line))}
+ .tops{padding-top:14px}
+ .zone #hours{display:none}
+ /* collapsible panels */
+ .zone .panel>h2{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;margin:0}
+ .zone .panel>h2::after{content:"";width:9px;height:9px;flex:none;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg) translate(-2px,-2px);transition:transform .15s}
+ .zone .panel.shut>h2::after{transform:rotate(-45deg)}
+ .zone .panel.shut>:not(h2){display:none}
+ .zone .panel>h2+.sub{margin-top:6px}
+ .zone .top2{gap:12px}.zone{padding-block:16px 20px}
+ /* movers: 3 per group */
+ #movers.lim .mrw.xm{display:none}
+ .mvall{display:block;width:100%;margin-top:10px;font:600 14px var(--ft);color:var(--accent);background:transparent;border:1px solid var(--line);border-radius:10px;padding:10px;cursor:pointer}
+ /* brief: 2 bullets per market */
+ #hbrief .bl li:nth-child(n+3){display:none}
+ /* banners */
+ .vband{padding-top:14px!important;padding-bottom:14px!important}
+ .vband .eyebrow{display:none}.vband p{display:none}.vband h1{font-size:24px!important}
+ /* news filters pinned under the top bar */
+ .nfil{position:sticky;top:54px;z-index:9;background:var(--bg);margin:0 -16px 10px;padding:10px 16px 6px;border-bottom:1px solid var(--line)}
+ .nwrap{padding-top:6px}
+ .nfil{gap:6px}.nfil .ncount{display:none}
+ .nrow button{min-height:32px;padding:4px 11px;font-size:13px}
+ .tops .panel{padding:14px}.tops .tli{padding:10px 12px}
+}
+@media(max-width:700px){
+ .ni{cursor:pointer;gap:5px}
+ .ni h3{display:flex;align-items:flex-start;gap:10px}
+ .ni h3 a{flex:1}
+ .ni h3::after{content:"";flex:none;width:8px;height:8px;margin-top:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .15s}
+ .ni.open h3::after{transform:rotate(-135deg);margin-top:12px}
+ .ni:not(.open)>p,.ni:not(.open) .mt .stk{display:none}
+ .ni.open{border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+ .ni .mt{gap:6px 12px}
+}
 /* news:v2 sidebar filters */
 .nnews{margin-top:2px}
 .ngh{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:6px;width:100%;font:700 11px var(--ft);letter-spacing:.08em;text-transform:uppercase;color:#8f9bc4;padding:8px 10px 4px}
@@ -951,9 +1021,29 @@ function openCompare(){const xs=CMP.map(findStock).filter(Boolean);if(xs.length<
  const ago=t=>{const m=Math.round((Date.now()-Date.parse(t))/60000);if(m<60)return Math.max(1,m)+" min ago";if(m<1440)return Math.round(m/60)+" h ago";return new Date(t).toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"});};
  const dayKey=t=>new Date(t).toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"});
  const stkBtns=n=>(n.tk||[]).map(x=>{const f=findStock(x[0]+"|"+x[1]);return f?'<button data-open="'+esc(x[0]+"|"+x[1])+'" title="'+esc(f.s.n)+'">'+esc(x[1])+'</button>':'';}).join("");
- function item(n){return '<article class="ni"><div class="tg">'+(n.top?'<span class="top">Top story</span>':'')+'<button data-nr="'+esc(n.r)+'">'+esc(RN[n.r]||n.r)+'</button><button class="sec" data-ns="'+esc(n.sec)+'">'+esc(SN[n.sec]||n.sec)+'</button></div>'+
+const LASTSEEN=(()=>{let v=0;try{v=+localStorage.getItem('ipulse-seen')||0;}catch(_){}return v;})();
+ setTimeout(()=>{try{localStorage.setItem('ipulse-seen',String(Date.now()));}catch(_){}},8000);
+ function isNew(n){return LASTSEEN>0&&Date.parse(n.t)>LASTSEEN;}
+ const SHARE_SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M12 3v12M7 8l5-5 5 5"/></svg>';
+ function toast(m){let t=document.getElementById('toast');if(!t){t=document.createElement('div');t.id='toast';t.className='toast';t.setAttribute('role','status');document.body.appendChild(t);}
+  t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2200);}
+ function shareUrl(n){return 'https://investpulse.uk/?s='+encodeURIComponent(n.id)+'#news';}
+ document.addEventListener('click',e=>{const b=e.target.closest('.nshare');if(b){e.preventDefault();const n=NEWS.find(x=>String(x.id)===b.dataset.share);if(!n)return;const u=shareUrl(n);
+   if(navigator.share){navigator.share({title:n.h,text:n.h+' · InvestPulse',url:u}).catch(()=>{});}
+   else if(navigator.clipboard){navigator.clipboard.writeText(u).then(()=>toast('Link copied'),()=>toast(u));}else toast(u);return;}
+  const a=e.target.closest('.ni');if(!a||!window.matchMedia('(max-width:700px)').matches)return;
+  if(e.target.closest('button,.mt a'))return;
+  const hl=e.target.closest('h3 a');if(hl&&a.classList.contains('open'))return;
+  e.preventDefault();a.classList.toggle('open');});
+ (function(){const s=window.__ipS;if(!s)return;const i=NEWS.findIndex(x=>String(x.id)===s);if(i<0)return;
+  setTimeout(()=>{try{if(NS.n<=i){NS.n=i+1;if(typeof drawNews==='function')drawNews();}}catch(_){}
+  if(!/^#\/?news/.test(location.hash))location.hash='#news';
+  let tries=0;function go(){const el=document.querySelector('.ni[data-id="'+(window.CSS&&CSS.escape?CSS.escape(s):s)+'"]');
+   if(el){el.classList.add('open','hl');el.scrollIntoView({block:'center'});setTimeout(()=>el.classList.remove('hl'),4000);}else if(++tries<20)setTimeout(go,150);}
+  setTimeout(go,350);},0);})();
+ function item(n){return '<article class="ni'+(isNew(n)?' new':'')+'" data-id="'+esc(n.id)+'"><div class="tg">'+(isNew(n)?'<span class="newb">New</span>':'')+(n.top?'<span class="top">Top story</span>':'')+'<button data-nr="'+esc(n.r)+'">'+esc(RN[n.r]||n.r)+'</button><button class="sec" data-ns="'+esc(n.sec)+'">'+esc(SN[n.sec]||n.sec)+'</button></div>'+
   '<h3><a href="'+esc(n.u)+'" target="_blank" rel="noopener">'+esc(n.h)+'</a></h3><p>'+esc(n.s)+'</p>'+
-  '<div class="mt"><span>'+esc(ago(n.t))+'</span><a href="'+esc(n.u)+'" target="_blank" rel="noopener">'+esc(n.src||"Source")+' ↗</a>'+(n.paid?'<span class="paid">Subscription</span>':'')+(stkBtns(n)?'<span class="stk">'+stkBtns(n)+'</span>':'')+'</div></article>';}
+  '<div class="mt"><span>'+esc(ago(n.t))+'</span><a href="'+esc(n.u)+'" target="_blank" rel="noopener">'+esc(n.src||"Source")+' ↗</a>'+(n.paid?'<span class="paid">Subscription</span>':'')+(stkBtns(n)?'<span class="stk">'+stkBtns(n)+'</span>':'')+'<button type="button" class="nshare" data-share="'+esc(n.id)+'" aria-label="Share this story">'+SHARE_SVG+'Share</button></div></article>';}
  const nv=document.createElement('div');nv.className='band nwrap';
  nv.innerHTML='<div class="in"><div class="nfil"><div class="nrow" id="nreg" role="group" aria-label="Region"></div><div class="nrow" id="nsec" role="group" aria-label="Sector"></div><p class="ncount" id="ncount"></p></div><div id="nlist"></div></div>';
  const newsView=mkView('news',[]);
@@ -1042,6 +1132,36 @@ document.addEventListener('click',e=>{const w=e.target.closest('[data-w]');if(w)
 </script>
 
 <script>
+/* mobile:v1 home market strip, collapsible panels, movers limit */
+(function(){
+ const home=document.querySelector('.view[data-view=home]');if(!home)return;
+ const strip=document.createElement('nav');strip.className='mstrip';strip.setAttribute('aria-label','Markets today');
+ const hdr=home.querySelector('.strip');if(hdr)hdr.after(strip);else home.prepend(strip);
+ const IDS=['us','uk','in'];
+ function drawStrip(){const cols=[...document.querySelectorAll('#hbrief .bcol')],hrs=[...document.querySelectorAll('#hours .hr')];
+  let h='';cols.forEach((c,i)=>{const name=(c.querySelector('h3')||{}).firstChild;const pc=c.querySelector('h3 .pc');const open=!!c.querySelector('.stat.open');
+   const cd=hrs[i]?(hrs[i].querySelector('.cds')||hrs[i].querySelector('.cd')||{}).textContent||'':'';
+   h+='<a class="msc'+(open?' open':'')+'" href="#'+(IDS[i]||'us')+'"><span class="t"><span class="dot'+(open?' live':'')+'"></span>'+(name?name.textContent:'')+'</span>'+
+    '<span class="p num '+(pc?pc.className.replace(/.*\b(up|down|flat)\b.*/,'$1'):'')+'">'+(pc?pc.textContent:'')+'</span><span class="s">'+(open?'Open · ':'Closed · ')+cd.replace(/^(Opens|Closes)/,m=>m.toLowerCase()).replace(/^./,c=>c.toUpperCase())+'</span></a>';});
+  if(strip.innerHTML!==h)strip.innerHTML=h;}
+ function limMovers(){const mv=document.getElementById('movers');if(!mv)return;mo.disconnect();
+  let k=0;[...mv.children].forEach(el=>{if(el.tagName==='H3')k=0;else if(el.classList.contains('mrw')){el.classList.toggle('xm',k>=3);k++;}});
+  if(!mv.querySelector('.mvall')){const b=document.createElement('button');b.type='button';b.className='mvall';mv.appendChild(b);
+   b.addEventListener('click',()=>{mv.classList.toggle('lim');b.textContent=mv.classList.contains('lim')?'Show all movers':'Show fewer';});}
+  if(!mv.dataset.lim){mv.dataset.lim='1';mv.classList.add('lim');}
+  mv.querySelector('.mvall').textContent=mv.classList.contains('lim')?'Show all movers':'Show fewer';
+  watch();}
+ const mo=new MutationObserver(()=>{drawStrip();limMovers();});
+ function watch(){['hbrief','hours','movers'].forEach(id=>{const el=document.getElementById(id);if(el)mo.observe(el,{childList:true,subtree:true,characterData:true});});}
+ drawStrip();limMovers();
+ document.querySelectorAll('.zone .panel').forEach(p=>{const h=p.querySelector(':scope>h2');if(!h)return;
+  if(window.matchMedia('(max-width:900px)').matches)p.classList.add('shut');
+  h.setAttribute('role','button');h.tabIndex=0;h.setAttribute('aria-expanded',String(!p.classList.contains('shut')));
+  const t=()=>{if(!window.matchMedia('(max-width:900px)').matches)return;p.classList.toggle('shut');h.setAttribute('aria-expanded',String(!p.classList.contains('shut')));};
+  h.addEventListener('click',t);h.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t();}});});
+})();
+</script>
+<script>
 (function(){var box=document.getElementById('scrBox'),bar=document.querySelector('.scrbar'),mk='america',on=false;
 function dark(){var r=document.documentElement.getAttribute('data-theme');if(r)return r==='dark';return window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches;}
 function load(){on=true;box.innerHTML='';var c=document.createElement('div');c.className='tradingview-widget-container';
@@ -1084,5 +1204,20 @@ f.addEventListener('submit',function(e){e.preventDefault();if(q.value.trim())cha
 document.addEventListener('click',function(e){if(!e.target.closest('.scrfind'))sug.hidden=true;});
 bar.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;mk=b.getAttribute('data-mk');
  bar.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-selected',x===b?'true':'false');});if(on)load();});})();
+</script>
+<script>
+/* Add to Home Screen: offline support + "Install the app" entry in the phone More menu */
+(function(){if('serviceWorker' in navigator)window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){});});
+ var standalone=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone;if(standalone)return;
+ var ev=null,ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+ window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();ev=e;});
+ function add(){var pn=document.querySelector('.sheet .pn');if(!pn||pn.querySelector('.inst'))return;var a=document.createElement('a');a.href='#';a.className='inst';
+  a.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 7v8M8.5 11.5L12 15l3.5-3.5"/></svg>Install the app';
+  a.addEventListener('click',function(e){e.preventDefault();var sh=document.querySelector('.sheet');if(ev){ev.prompt();ev=null;if(sh)sh.hidden=true;return;}
+   var m=ios?'Tap the Share button in Safari, then “Add to Home Screen”.':'Open your browser menu (⋮), then “Install app” or “Add to Home screen”.';
+   var t=document.getElementById('toast');if(!t){t=document.createElement('div');t.id='toast';t.className='toast';document.body.appendChild(t);}
+   t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('on');},5000);if(sh)sh.hidden=true;});
+  pn.insertBefore(a,pn.querySelector('.grab').nextSibling);}
+ if(document.readyState!=='loading')add();else document.addEventListener('DOMContentLoaded',add);setTimeout(add,500);})();
 </script>
 </body></html>
