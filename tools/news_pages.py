@@ -52,6 +52,47 @@ NEWS_CSS = """
 """
 
 
+SUBM = {"us": ["stocks", "investing", "wallstreetbets"], "uk": ["UKInvesting", "investing", "stocks"],
+        "in": ["IndianStockMarket", "IndiaInvestments", "IndianStreetBets"]}
+SUBR = {"india": SUBM["in"], "americas": SUBM["us"], "europe": ["UKInvesting", "eupersonalfinance", "investing"],
+        "apac": ["investing", "stocks", "economics"], "mea": ["investing", "economics", "worldnews"],
+        "global": ["economics", "investing", "stocks"]}
+SUBS = {"tech": "technology", "economy": "economics", "energy": "energy", "finance": "finance", "health": "medicine"}
+_STOP = set("A An The And Or Of To In On For With As At By From After Before Over Under Into Its It Is Are Be Up Down New Says Say Set Sets Their Than More Less Why How What".split())
+
+
+def clean_name(n):
+    n = re.sub(r"\b(plc|inc\.?|ltd\.?|limited|corp(oration)?\.?|holdings?|group|co\.?|company|the)\b", "", str(n or ""), flags=re.I)
+    return re.sub(r"\s+", " ", re.sub(r"[(),.]", " ", n)).strip()
+
+
+def news_query(n, names):
+    tk = [clean_name(names.get((x[0], x[1]))) for x in (n.get("tk") or []) if isinstance(x, list) and names.get((x[0], x[1]))]
+    if tk:
+        return " OR ".join(tk[:3])
+    w = [re.sub(r"[^\w&-]", "", x) for x in re.sub(r"[’']s\b", "", n.get("h", "")).split()]
+    w = [x for x in w if x]
+    caps = [x for x in w if x[0].isupper() and x not in _STOP and len(x) > 1]
+    if caps:
+        return " ".join(caps[:2])
+    return " ".join([x for x in w if x.capitalize() not in _STOP and not re.search(r"\d", x)][:3])
+
+
+def social_block(esc, q, subs, xtag=""):
+    """Static 'What people are saying' links (no third-party scripts)."""
+    qq = urllib.parse.quote(q)
+    xq = urllib.parse.quote(f"{xtag} OR ({q})" if xtag else q)
+    rows = [("All of Reddit", "Newest posts from the past week", f"https://www.reddit.com/search/?q={qq}&sort=new&t=week")]
+    rows += [(f"r/{s}", "Newest posts in this community", f"https://www.reddit.com/r/{s}/search/?q={qq}&restrict_sr=1&sort=new") for s in subs]
+    rows += [("X · latest posts", "Live posts as they come in", f"https://x.com/search?q={xq}&f=live"),
+             ("X · top posts", "The most-shared posts", f"https://x.com/search?q={xq}&f=top")]
+    o = ['<h2>What people are saying</h2><p class="small">Live searches on Reddit and X for “' + esc(q) + '”. Posts there are personal opinions from the public; '
+         'InvestPulse doesn’t check them, and they are not investment advice.</p><div class="rel">']
+    o += [f'<a href="{esc(u)}" rel="noopener nofollow" target="_blank"><b>{esc(a)} ↗</b><span>{esc(b)}</span></a>' for a, b, u in rows]
+    o.append("</div>")
+    return "".join(o)
+
+
 def sid(n):
     return re.sub(r"[^a-z0-9-]+", "-", str(n.get("id") or "").lower()).strip("-")
 
@@ -227,6 +268,8 @@ def generate_news(data, outdir, H):
             for mid, t in tks:
                 o.append(f'<a href="../../stock/{H.slug(mid, t)}/"><b>{esc(stock_names.get((mid, t), t))}</b><span>{esc(H.EXN.get(mid, ""))}: {esc(t)} · analyst rating & price</span></a>')
             o.append("</div>")
+        subs = list(dict.fromkeys(SUBR.get(n.get("r"), SUBR["global"]) + ([SUBS[n["sec"]]] if n.get("sec") in SUBS else [])))[:4]
+        o.append(social_block(esc, news_query(n, stock_names), subs))
         more = [x for x in cur if x is not n and x.get("sec") == n.get("sec")][:5]
         if more:
             o.append(f'<h2>More {esc(sec)} news</h2>' + listing(more, 2, by_day=False))

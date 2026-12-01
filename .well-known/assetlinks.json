@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "uk.investpulse.twa",
+      "sha256_cert_fingerprints": [
+        "48:72:8D:38:32:82:CC:E1:F7:C8:70:4B:46:98:69:FF:54:6A:7A:61:3C:72:CA:02:B0:14:E7:90:34:3D:32:3B"
+      ]
+    }
+  }
+]

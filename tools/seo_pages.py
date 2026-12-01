@@ -295,6 +295,8 @@ def stock_page(k, latest, hist, today, news=()):
     links.append(f'<a href="../../#{mid}">{EXN[mid]} market today</a>')
     o.append('<div class="links">' + "".join(links) + "</div>")
 
+    o.append(news_pages.social_block(esc, news_pages.clean_name(s["n"]) or t, news_pages.SUBM.get(mid, news_pages.SUBM["us"]), "$" + t if mid == "us" else ""))
+
     if s.get("ind"):
         rel = [(kk, v) for kk, v in latest.items() if kk != k and v[2].get("ind") == s.get("ind") and v[0] is today]
         rel.sort(key=lambda kv: -(kv[1][2].get("mc") or 0))
