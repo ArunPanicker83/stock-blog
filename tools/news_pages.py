@@ -10,6 +10,7 @@ Called from seo_pages.generate(); writes, next to index.html:
   news/<YYYY-MM-DD>/               daily digest
   about/index.html                 who runs the site and the editorial rules
   news-sitemap.xml                 Google News sitemap (last 48 hours)
+  rss.xml                          RSS feed of the 50 newest stories
 Story pages that drop out of the 15-day window are kept on disk (old links keep
 working) and stay in sitemap.xml.
 """
@@ -48,6 +49,7 @@ NEWS_CSS = """
 .chips a:hover,.chips a[aria-current=page]{border-color:var(--accent);color:var(--accent)}
 .dayh{font:600 14px "Inter",system-ui,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:26px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
 .about p,.about li{max-width:70ch}
+.story .lsn{margin-top:14px;padding:7px 14px;font-size:14px;cursor:pointer}
 @media(max-width:700px){.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:10px -16px 0;padding:0 16px 4px}.chips::-webkit-scrollbar{display:none}.chips a{flex:none}.story .dek{font-size:17px}.btn{width:100%;justify-content:center}}
 """
 
@@ -254,6 +256,7 @@ def generate_news(data, outdir, H):
         o.append(f'<p class="when">Published {esc(nice(n["t"]))} · Source: {esc(n.get("src", ""))}</p>')
         o.append(f'<div class="meta"><a class="tag" href="../{esc(n.get("r"))}/">{esc(reg)}</a><a class="tag" href="../{esc(n.get("sec"))}/">{esc(sec)}</a>'
                  + ('<span class="tag">Top story</span>' if n.get("top") else "") + "</div>")
+        o.append('<button type="button" class="btn lsn" id="lsn" hidden>▶ Listen</button>')
         o.append(f'<p class="dek">{esc(n.get("s", ""))}</p>')
         if n.get("w"):
             o.append(f'<div class="wim"><b>Why it matters</b>{esc(n["w"])}</div>')
@@ -276,6 +279,11 @@ def generate_news(data, outdir, H):
         more_r = [x for x in cur if x is not n and x.get("r") == n.get("r") and x not in more][:5]
         if more_r:
             o.append(f'<h2>More from {esc(reg)}</h2>' + listing(more_r, 2, by_day=False))
+        o.append("""<script>(function(){var b=document.getElementById('lsn');if(!b||!('speechSynthesis' in window))return;b.hidden=false;
+var a=document.querySelector('.story');function txt(){return [a.querySelector('h1').textContent,a.querySelector('.dek').textContent,(a.querySelector('.wim')||{textContent:''}).textContent].join('. ').replace(/(\\d)%/g,'$1 percent');}
+b.addEventListener('click',function(){if(speechSynthesis.speaking){speechSynthesis.cancel();b.textContent='\u25B6 Listen';return;}
+var u=new SpeechSynthesisUtterance(txt());var v=speechSynthesis.getVoices().filter(function(x){return /^en-GB/i.test(x.lang)})[0];if(v)u.voice=v;u.lang=v?v.lang:'en-GB';
+u.onend=u.onerror=function(){b.textContent='\u25B6 Listen';};speechSynthesis.speak(u);b.textContent='\u25A0 Stop';});})();</script>""")
         o.append('<p class="note">InvestPulse summarises the news in its own words and links to the original report. For information only — not investment advice.</p>')
         o.append(H.foot(2, "news"))
         write(os.path.join("news", sid(n)), "".join(o))
@@ -332,6 +340,21 @@ def generate_news(data, outdir, H):
         if name.startswith("n") and os.path.exists(os.path.join(nd, name, "index.html")):
             n = known.get(name)
             urls.append((f"{SITE}news/{name}/", "weekly", "0.6", n["t"][:10] if n else None))
+
+    # RSS feed: the 50 newest stories
+    import email.utils
+    rss = ['<?xml version="1.0" encoding="UTF-8"?>', '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>',
+           f'<title>{BRAND}: markets &amp; business news</title><link>{SITE}news/</link>',
+           '<description>The day\'s most important business, economy and market news, in plain English with a link to every source.</description>',
+           f'<language>en</language><atom:link href="{SITE}rss.xml" rel="self" type="application/rss+xml"/>',
+           f'<lastBuildDate>{email.utils.format_datetime(now)}</lastBuildDate>']
+    for n in allnews[:50]:
+        body = n.get("s", "") + ((" Why it matters: " + n["w"]) if n.get("w") else "")
+        rss.append(f'<item><title>{esc(n["h"])}</title><link>{SITE}news/{sid(n)}/</link><guid isPermaLink="true">{SITE}news/{sid(n)}/</guid>'
+                   f'<pubDate>{email.utils.format_datetime(ptime(n["t"]))}</pubDate><category>{esc(REG.get(n.get("r"), ""))}</category>'
+                   f'<category>{esc(SEC.get(n.get("sec"), ""))}</category><description>{esc(body)} (Source: {esc(n.get("src", ""))})</description></item>')
+    rss.append("</channel></rss>")
+    open(os.path.join(outdir, "rss.xml"), "w", encoding="utf-8").write("\n".join(rss) + "\n")
 
     # Google News sitemap: stories from the last 48 hours
     gn = ['<?xml version="1.0" encoding="UTF-8"?>',

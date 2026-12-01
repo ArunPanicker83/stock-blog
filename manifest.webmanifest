@@ -8,7 +8,76 @@
  "background_color": "#0a0d18",
  "theme_color": "#0b1022",
  "icons": [
-  {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
-  {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any maskable"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Today's news",
+   "short_name": "News",
+   "description": "Latest business and market news",
+   "url": "/?source=shortcut#news",
+   "icons": [
+    {
+     "src": "icons/sc-news.png",
+     "sizes": "96x96",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "Markets",
+   "short_name": "Markets",
+   "description": "NASDAQ, LSE and NSE/BSE today",
+   "url": "/?source=shortcut#us",
+   "icons": [
+    {
+     "src": "icons/sc-markets.png",
+     "sizes": "96x96",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "Rating changes & currencies",
+   "short_name": "Today",
+   "description": "Top movers, analyst rating changes and currencies",
+   "url": "/?source=shortcut#home",
+   "icons": [
+    {
+     "src": "icons/sc-home.png",
+     "sizes": "96x96",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "Market Explorer",
+   "short_name": "Explorer",
+   "description": "Search any stock or company",
+   "url": "/?source=shortcut#screener",
+   "icons": [
+    {
+     "src": "icons/sc-explorer.png",
+     "sizes": "96x96",
+     "type": "image/png"
+    }
+   ]
+  }
+ ],
+ "categories": [
+  "finance",
+  "news",
+  "business"
  ]
 }

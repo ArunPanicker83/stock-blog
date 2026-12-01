@@ -66,4 +66,5 @@ footer .in{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-betwe
 .chips a:hover,.chips a[aria-current=page]{border-color:var(--accent);color:var(--accent)}
 .dayh{font:600 14px "Inter",system-ui,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:26px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
 .about p,.about li{max-width:70ch}
+.story .lsn{margin-top:14px;padding:7px 14px;font-size:14px;cursor:pointer}
 @media(max-width:700px){.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:10px -16px 0;padding:0 16px 4px}.chips::-webkit-scrollbar{display:none}.chips a{flex:none}.story .dek{font-size:17px}.btn{width:100%;justify-content:center}}

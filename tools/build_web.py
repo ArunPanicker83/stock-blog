@@ -146,6 +146,7 @@ def build(src, dst):
         '<link rel="stylesheet" href="fonts/fonts.css">\n'
         '<link rel="icon" href="favicon.svg" type="image/svg+xml">\n'
         '<link rel="manifest" href="manifest.webmanifest">\n'
+        '<link rel="alternate" type="application/rss+xml" title="InvestPulse news" href="rss.xml">\n'
         '<link rel="apple-touch-icon" href="icons/icon-180.png">\n'
         '<meta name="theme-color" content="#0b1022">\n'
         '<meta name="apple-mobile-web-app-capable" content="yes">\n'
@@ -178,7 +179,7 @@ def build(src, dst):
         '<footer class="band"><div class="in fgrid" id="footer"></div>'
         '<div class="in legal"><p>Data may be delayed, incomplete or contain errors. Ratings are third-party analyst '
         'opinions, collected for information only, not a recommendation to buy or sell any security.</p>'
-        '<nav aria-label="Legal"><a href="news/">News archive</a><a href="stock/">Stock pages</a><a href="about/">About</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Privacy</a></nav></div></footer>',
+        '<nav aria-label="Legal"><a href="news/">News archive</a><a href="stock/">Stock pages</a><a href="about/">About</a><a href="rss.xml">RSS feed</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Privacy</a></nav></div></footer>',
         "footer",
     )
 
