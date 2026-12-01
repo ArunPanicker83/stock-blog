@@ -17,7 +17,7 @@ import sys
 
 MARK = "/* sections:v1 */"
 
-SECS = [("pulse", "Market Pulse", "pl"), ("currencies", "Currencies & commodities", "fx")]
+SECS = [("pulse", "Market Pulse", "pl"), ("currencies", "Rates", "fx")]
 PULSE_TABS = [("brief", "Today in brief"), ("movers", "Top movers"), ("ratings", "Rating changes")]
 
 ICONS = ("pl:'<path d=\"M3 12h4l2-6 4 12 2-6h6\"/>',"
@@ -28,7 +28,7 @@ ICONS = ("pl:'<path d=\"M3 12h4l2-6 4 12 2-6h6\"/>',"
          "ov:'<rect x=\"3\" y=\"3\" width=\"7\" height=\"7\" rx=\"1\"/><rect x=\"14\" y=\"3\" width=\"7\" height=\"7\" rx=\"1\"/><rect x=\"3\" y=\"14\" width=\"7\" height=\"7\" rx=\"1\"/><rect x=\"14\" y=\"14\" width=\"7\" height=\"7\" rx=\"1\"/>',")
 
 BANNERS = ('pulse:["Brief · Movers · Rating changes","Market Pulse","Today in three views: what moved each market, the biggest movers, and analysts\' latest calls."],\n'
-           ' currencies:["Rupee · Euro · Pound · Dollar","Currencies & commodities","Exchange rates, gold and oil, with the change since the previous close."],\n'
+           ' currencies:["Currencies · Gold · Oil","Rates","Exchange rates for the rupee, euro, pound and dollar, plus gold and oil, with the change since the previous close."],\n'
            ' stocks:[')
 
 CSS = MARK + r"""
@@ -71,7 +71,10 @@ CSS = MARK + r"""
  .view[data-view=pulse] .rcl.lim .rcr{display:grid}.view[data-view=pulse] .rcmore{display:none}
  .ptz .in{grid-template-columns:minmax(0,1fr);gap:8px}.ptc{padding:12px 14px}
 }
-@media(max-width:900px){.pseg{top:54px;margin-inline:-4px}.pulse .panel{padding:14px}}
+@media(max-width:900px){.pseg{top:54px;margin-inline:-4px}.pulse .panel{padding:14px}
+ .bbar{grid-template-columns:repeat(7,minmax(0,1fr));padding:5px 2px calc(5px + env(safe-area-inset-bottom,0px))}
+ .bbar a,.bbar button{font-size:10.5px;gap:2px;padding:5px 0;letter-spacing:-.01em;white-space:nowrap}
+ .bbar svg{width:21px;height:21px}}
 @media(min-width:901px){
  .view[data-view=home] .mstrip{display:flex;gap:14px;max-width:calc(1240px + 2*max(5vw,16px));margin:0 auto;padding:22px max(5vw,16px) 0;overflow-x:auto}
  .view[data-view=home] .msc{flex:1 1 0;min-width:200px;display:grid;gap:3px;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
@@ -123,7 +126,7 @@ def patch(s):
     seg = "".join(f'<button type="button" role="tab" data-t="{k}">{t.replace("Today in brief", "Brief").replace("Top movers", "Movers").replace("Rating changes", "Ratings")}</button>' for k, t in PULSE_TABS)
     R = [
         (" const IC={home:", " const IC={" + ICONS + "home:"),
-        ('stocks:"Rated Stocks",', 'stocks:"Rated Stocks",pulse:"Market Pulse",currencies:"Currencies & commodities",'),
+        ('stocks:"Rated Stocks",', 'stocks:"Rated Stocks",pulse:"Market Pulse",currencies:"Rates",'),
         ('["markets","#"+state.tab,"Markets","mk"]]', '["markets","#"+state.tab,"Markets","mk"]' + items + ']'),
         ("""(i[0]==="markets"?'<div class="nsub" id="nsub"></div>':'')""",
          """(i[0]==="markets"?'<div class="nsub" id="nsub"></div>':'')+(i[0]==="pulse"?'<div class="nsub" id="psub">""" + psub + """</div>':'')"""),
@@ -134,8 +137,9 @@ def patch(s):
          " const pls=document.createElement('section');pls.className='band homex pulse';pls.innerHTML='<div class=\"in\"><div class=\"pseg\" role=\"tablist\" aria-label=\"Market Pulse\">" + seg.replace('"', '\\"') + "</div><div class=\"pgrid\"></div></div>';\n"
          " const pg=pls.querySelector('.pgrid');const pb=homex.querySelector('#hbrief').parentElement,pm=homex.querySelector('#movers'),pr=pnl('rchg');pb.dataset.p='brief';pm.dataset.p='movers';pr.dataset.p='ratings';pg.append(pb,pr,pm);\n"
          " mkView('pulse',[pls]);mkView('currencies',[mkSec(pnl('fxp'))]);"),
-        ("""sh.innerHTML='<div class="pn"><div class="grab"></div>'+'<a href="#archive">""",
-         """sh.innerHTML='<div class="pn"><div class="grab"></div>'+'""" + sheet + """<a href="#archive">"""),
+        ("""svg('mk')+'Markets</a>'+(hasScr?""",
+         """svg('mk')+'Markets</a><a href="#pulse" data-nav="pulse">'+svg('pl')+'Pulse</a><a href="#currencies" data-nav="currencies">'+svg('fx')+'Rates</a>'+(hasScr?"""),
+        ("""svg('sc')+'Explorer ↗</a>')+'<button""", """svg('sc')+'Explorer</a>')+'<button"""),
         ("""setInterval(()=>{drawSub();if(cur==="home")drawHome();},60000);""",
          """setInterval(()=>{drawSub();if(["home","pulse"].includes(cur))drawHome();},60000);"""),
         ("(function(){const B={stocks:[", "(function(){const B={" + BANNERS),

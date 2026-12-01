@@ -134,9 +134,9 @@ JS_TMPL = r"""<script>
   const mb=document.getElementById('rcmore');if(mb)mb.addEventListener('click',()=>{const l=document.getElementById('rcl');l.classList.toggle('lim');mb.textContent=l.classList.contains('lim')?'Show all '+rows.length+' changes':'Show fewer';});})();
  /* currencies & commodities */
  (function(){const el=document.getElementById('fxp');const d=days.find(x=>x.fx&&(x.fx.items||[]).length);
-  if(!d){el.innerHTML='<div class="ph2"><h2>Currencies &amp; commodities</h2></div><p class="fxn">Exchange rates, gold and oil prices will appear here after the next update.</p>';return;}
+  if(!d){el.innerHTML='<div class="ph2"><h2>Rates: currencies &amp; commodities</h2></div><p class="fxn">Exchange rates, gold and oil prices will appear here after the next update.</p>';return;}
   const fx=d.fx;const pc=c=>c==null||isNaN(c)?'':(c>0?'+':c<0?'−':'')+Math.abs(c).toFixed(2)+'%';const cl=c=>c>0?'up':c<0?'down':'flat';
-  el.innerHTML='<div class="ph2"><h2>Currencies &amp; commodities</h2></div><div class="fxg">'+fx.items.map(i=>'<div class="fxi" title="'+e(i.l||'')+'"><span class="k">'+e(i.k)+'</span><span class="v">'+e(i.p)+'</span><span class="c '+cl(i.c)+'">'+e(pc(i.c))+'</span></div>').join('')+'</div><p class="fxn">'+e(fx.t||'')+'</p>';})();
+  el.innerHTML='<div class="ph2"><h2>Rates: currencies &amp; commodities</h2></div><div class="fxg">'+fx.items.map(i=>'<div class="fxi" title="'+e(i.l||'')+'"><span class="k">'+e(i.k)+'</span><span class="v">'+e(i.p)+'</span><span class="c '+cl(i.c)+'">'+e(pc(i.c))+'</span></div>').join('')+'</div><p class="fxn">'+e(fx.t||'')+'</p>';})();
  /* listen */
  (function(){if(!('speechSynthesis' in window))return;const p=document.getElementById('hbrief');const h=p&&p.parentElement.querySelector('h2');if(!h)return;
   h.classList.add('bh2');const b=document.createElement('button');b.type='button';b.className='lsn';b.setAttribute('aria-pressed','false');

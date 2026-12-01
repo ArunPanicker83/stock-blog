@@ -49,10 +49,10 @@
    ]
   },
   {
-   "name": "Rating changes & currencies",
-   "short_name": "Today",
-   "description": "Top movers, analyst rating changes and currencies",
-   "url": "/?source=shortcut#home",
+   "name": "Market Pulse",
+   "short_name": "Pulse",
+   "description": "Brief, top movers and analyst rating changes",
+   "url": "/?source=shortcut#pulse",
    "icons": [
     {
      "src": "icons/sc-home.png",
@@ -62,13 +62,13 @@
    ]
   },
   {
-   "name": "Market Explorer",
-   "short_name": "Explorer",
-   "description": "Search any stock or company",
-   "url": "/?source=shortcut#screener",
+   "name": "Rates",
+   "short_name": "Rates",
+   "description": "Currencies, gold and oil",
+   "url": "/?source=shortcut#currencies",
    "icons": [
     {
-     "src": "icons/sc-explorer.png",
+     "src": "icons/sc-home.png",
      "sizes": "96x96",
      "type": "image/png"
     }
