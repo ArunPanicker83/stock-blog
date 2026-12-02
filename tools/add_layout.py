@@ -151,7 +151,7 @@ JS = r"""
   .concat(hasScr?[["screener","#screener","Market Explorer","sc"]]:[["ext","https://investpulse.uk/#screener","Market Explorer ↗","sc"]]).concat([["archive","#archive","Archive","ar"],["about","#about","About & sources","ab"]]);
  app.innerHTML='<aside class="sidenav" aria-label="Sections"><a class="brand" href="#home"><i>'+svg('mk').replace('aria-hidden','style="width:18px;height:18px;stroke:#5eead4" aria-hidden')+'</i><b>InvestPulse</b></a>'+
   items.map(i=>'<a class="nv" data-nav="'+i[0]+'" href="'+i[1]+'" title="'+i[2]+'"'+(/^https?:/.test(i[1])?' target="_blank" rel="noopener"':'')+'>'+svg(i[3])+'<span class="lbl">'+i[2]+'</span></a>'+(i[0]==="markets"?'<div class="nsub" id="nsub"></div>':'')).join("")+
-  (site?'<a class="nv" href="stock/" title="Stock pages">'+svg('sp')+'<span class="lbl">Stock pages</span></a>':'')+
+  (site?'<a class="nv" href="stock/" title="Stock pages">'+svg('sp')+'<span class="lbl">Stock pages</span></a>':'')+'<a class="nv" href="contact/" title="Contact us">'+svg('ab')+'<span class="lbl">Contact us</span></a>'+
   '<div class="grow"></div><button type="button" class="fold" id="fold" aria-label="Collapse sidebar">'+svg('fold')+'<span class="lbl">Collapse</span></button></aside>'+
   '<div class="appcol"><header class="topbar"><a class="tbrand" href="#home">InvestPulse</a><span class="ttl" id="ttl">Home</span>'+
   '<button type="button" class="sbtn" id="sbtn" aria-label="Search">'+svg('sc').replace('<path d="M20 20l-4-4M8 11h6M11 8v6"/>','<path d="M20 20l-4-4"/>')+'</button></header><main id="views"></main>'+
@@ -213,7 +213,7 @@ JS = r"""
  bb.innerHTML='<a href="#home" data-nav="home">'+svg('home')+'Home</a><a href="#'+state.tab+'" data-nav="markets" id="bbmk">'+svg('mk')+'Markets</a><a href="#stocks" data-nav="stocks">'+svg('st')+'Rated</a>'+(hasScr?'<a href="#screener" data-nav="screener">'+svg('sc')+'Explorer</a>':'<a href="https://investpulse.uk/#screener" target="_blank" rel="noopener">'+svg('sc')+'Explorer ↗</a>')+'<button type="button" id="bbmore" data-nav="more" aria-haspopup="dialog">'+svg('mo')+'More</button>';
  document.body.appendChild(bb);
  const sh=document.createElement('div');sh.className='sheet';sh.hidden=true;sh.setAttribute('role','dialog');sh.setAttribute('aria-label','More sections');
- sh.innerHTML='<div class="pn"><div class="grab"></div>'+'<a href="#archive">'+svg('ar')+'Archive</a>'+(site?'<a href="stock/">'+svg('sp')+'Stock pages</a>':'')+'<a href="#about">'+svg('ab')+'About & sources</a></div>';
+ sh.innerHTML='<div class="pn"><div class="grab"></div>'+'<a href="#archive">'+svg('ar')+'Archive</a>'+(site?'<a href="stock/">'+svg('sp')+'Stock pages</a>':'')+'<a href="#about">'+svg('ab')+'About & sources</a>'+'<a href="contact/">'+svg('ab')+'Contact us</a></div>';
  document.body.appendChild(sh);
  document.getElementById('bbmore').addEventListener('click',()=>{sh.hidden=false;});
  sh.addEventListener('click',e=>{if(e.target===sh||e.target.closest('a'))sh.hidden=true;});

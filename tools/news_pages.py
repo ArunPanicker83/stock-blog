@@ -326,12 +326,25 @@ u.onend=u.onerror=function(){b.textContent='\u25B6 Listen';};speechSynthesis.spe
     o.append("<h2>Stock ratings and prices</h2><ul><li>Ratings are the consensus of third-party analysts, collected from public sources and grouped as Strong Buy, Buy, Hold or Sell.</li>"
              "<li>Prices and index levels are updated through the trading day and may be delayed.</li></ul>")
     o.append("<h2>Not investment advice</h2><p>Everything on InvestPulse is for information only. It is not a recommendation to buy or sell any security. Please do your own research or speak to a licensed adviser.</p>")
-    o.append('<h2>Contact and corrections</h2><p>Spotted a mistake? Email <a href="mailto:a.panicker@web.de">a.panicker@web.de</a> and it will be corrected. Legal details are in the <a href="../impressum.html">Impressum</a>.</p></div>')
+    o.append('<h2>Contact and corrections</h2><p>Spotted a mistake? Email <a href="mailto:a.panicker@web.de">a.panicker@web.de</a> and it will be corrected. All contact options are on the <a href="../contact/">Contact us</a> page; legal details are in the <a href="../impressum.html">Impressum</a>.</p></div>')
     o.append(H.foot(1))
     write("about", "".join(o))
 
+    # contact page (Google Play News policy: clearly labelled contact section)
+    o = [H.head(f"Contact us | {BRAND}", "How to contact InvestPulse: email for corrections, feedback, app support and privacy questions.", SITE + "contact/", 1)]
+    o.append('<p class="crumbs"><a href="../">Home</a> › Contact us</p><h1>Contact us</h1><div class="about">')
+    o.append('<p>InvestPulse (website <a href="https://investpulse.uk/">investpulse.uk</a> and the InvestPulse Android app) is published by Arun Panicker in Munich, Germany.</p>')
+    o.append('<h2>Email</h2><p><a href="mailto:a.panicker@web.de"><b>a.panicker@web.de</b></a></p>')
+    o.append('<h2>Get in touch about</h2><ul><li><b>Corrections:</b> spotted a mistake in a story, a price or a rating? Tell us and it will be corrected.</li>'
+             '<li><b>Feedback and suggestions</b> for the website or the app.</li>'
+             '<li><b>App support:</b> problems installing or using the InvestPulse Android app.</li>'
+             '<li><b>Privacy questions:</b> see also the <a href="../datenschutz.html">privacy policy</a>.</li></ul>')
+    o.append('<h2>Postal address and legal details</h2><p>The full postal address and legal information are in the <a href="../impressum.html">Impressum</a>.</p></div>')
+    o.append(H.foot(1))
+    write("contact", "".join(o))
+
     # sitemap entries: every story page on disk (old ones too) + hubs
-    urls = [(SITE + "news/", "hourly", "0.9", now.date().isoformat()), (SITE + "about/", "monthly", "0.3", None)]
+    urls = [(SITE + "news/", "hourly", "0.9", now.date().isoformat()), (SITE + "about/", "monthly", "0.3", None), (SITE + "contact/", "yearly", "0.3", None)]
     urls += [(f"{SITE}news/{k}/", "hourly", "0.7", now.date().isoformat()) for k in list(REG) + list(SEC)]
     urls += [(f"{SITE}news/{dk}/", "daily", "0.5", dk) for dk in days]
     known = {sid(n): n for n in allnews}

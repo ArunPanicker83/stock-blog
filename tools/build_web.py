@@ -179,7 +179,7 @@ def build(src, dst):
         '<footer class="band"><div class="in fgrid" id="footer"></div>'
         '<div class="in legal"><p>Data may be delayed, incomplete or contain errors. Ratings are third-party analyst '
         'opinions, collected for information only, not a recommendation to buy or sell any security.</p>'
-        '<nav aria-label="Legal"><a href="news/">News archive</a><a href="stock/">Stock pages</a><a href="about/">About</a><a href="rss.xml">RSS feed</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Privacy</a></nav></div></footer>',
+        '<nav aria-label="Legal"><a href="news/">News archive</a><a href="stock/">Stock pages</a><a href="about/">About</a><a href="contact/">Contact us</a><a href="rss.xml">RSS feed</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Privacy</a></nav></div></footer>',
         "footer",
     )
 

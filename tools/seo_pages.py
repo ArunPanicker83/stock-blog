@@ -180,7 +180,7 @@ def head(title, desc, url, depth, extra="", image=None, og_type="website"):
 {extra}</head>
 <body>
 <header class="top band"><div class="in"><a class="brand" href="{r}">{BRAND}</a>
-<nav class="nav" aria-label="Main"><a href="{r}#home">Home</a><a href="{r}news/">News</a><a href="{r}#us">Markets</a><a href="{r}#screener">Market Explorer</a><a href="{r}stock/">Stock pages</a></nav></div></header>
+<nav class="nav" aria-label="Main"><a href="{r}#home">Home</a><a href="{r}news/">News</a><a href="{r}#us">Markets</a><a href="{r}#screener">Market Explorer</a><a href="{r}stock/">Stock pages</a><a href="{r}contact/">Contact us</a></nav></div></header>
 <main class="band"><div class="in">
 """
 
@@ -191,7 +191,7 @@ def foot(depth, cur="stock"):
     a_n = ' aria-current="page"' if cur == "news" else ""
     return f"""</div></main>
 <footer class="band"><div class="in"><p><b>Aggregated analyst ratings for information only — not investment advice.</b><br>Data may be delayed, incomplete or contain errors. Ratings are third-party analyst opinions.</p>
-<nav aria-label="Legal"><a href="{r}news/">News archive</a><a href="{r}stock/">Stock pages</a><a href="{r}about/">About</a><a href="{r}rss.xml">RSS feed</a><a href="{r}impressum.html">Impressum</a><a href="{r}datenschutz.html">Privacy</a></nav></div></footer>
+<nav aria-label="Legal"><a href="{r}news/">News archive</a><a href="{r}stock/">Stock pages</a><a href="{r}about/">About</a><a href="{r}contact/">Contact us</a><a href="{r}rss.xml">RSS feed</a><a href="{r}impressum.html">Impressum</a><a href="{r}datenschutz.html">Privacy</a></nav></div></footer>
 <nav class="bbar" aria-label="Sections"><a href="{r}#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>Home</a><a href="{r}news/"{a_n}><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/></svg>News</a><a href="{r}#us"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l5-6 4 4 8-9"/><path d="M14 6h6v6"/></svg>Markets</a><a href="{r}#screener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M8 11h6M11 8v6"/></svg>Explorer</a><a href="{r}stock/"{a_s}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>Stock pages</a></nav>
 </body>
 </html>
