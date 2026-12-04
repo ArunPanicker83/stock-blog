@@ -42,7 +42,7 @@
     '.ci-body{margin-top:10px;padding:10px 11px;border-radius:12px;background:var(--zone,#eef2ff);min-height:20px;animation:ciIn .15s ease-out}' +
     '.ci-card,.ci-card b,.ci-card p,.ci-card li,.ci-card ul{color:var(--ink,#0b0f1a)}.ci-card li::marker{color:var(--accent,#4f46e5)}.ci-body p{margin:0}.ci-body ul{margin:0;padding-left:18px}.ci-body li{margin:1px 0}.ci-big{font:700 18px/1.25 "Space Grotesk","Inter",system-ui,sans-serif}' +
     '.ci-sm{display:block;margin-top:5px;font-size:12px;color:var(--muted,#4a5368)}.ci-up{color:var(--up,#0a7d43);font-weight:600}.ci-down{color:var(--down,#c62828);font-weight:600}' +
-    '.ci-body a{font-weight:600}' +
+    '.ci-body a{font-weight:600}.ci-body .ci-nl{list-style:none;margin:0;padding:0}.ci-nl li{padding:7px 0;border-top:1px solid var(--line,#dfe4f0)}.ci-nl li:first-child{border-top:0;padding-top:0}.ci-nl li:last-child{padding-bottom:0}.ci-nl a{color:var(--ink,#0b0f1a);text-decoration:none;font-weight:600;line-height:1.35}.ci-nl a:hover{text-decoration:underline}.ci-nl .ci-sm{margin-top:2px}' +
     '@keyframes ciIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}' +
     '@keyframes ciChip{to{opacity:1;transform:none}}' +
     '@media (prefers-reduced-motion:reduce){.ci-n:after{animation:none!important;transition:none}.ci-pill,.ci-card,.ci-body{animation:none}.ci-chip{animation:none;opacity:1;transform:none}}';
@@ -227,9 +227,30 @@
   }
   function needsLive(e) { return !e.w || !e.p || !e.hq || (!e.mc && !e.k && !isPrivate(e)); }
 
+  /* ---------- in the news ---------- */
+  var NEWS = null, newsP = null;
+  function loadNews() {
+    if (!newsP) newsP = getJSON(BASE + 'assets/company-news.json?t=' + Math.floor(Date.now() / 6e5)).then(function (d) { NEWS = d || {}; }).catch(function () { NEWS = {}; });
+    return newsP;
+  }
+  function ago(t) {
+    var d = Date.parse(t); if (!d) return '';
+    var h = Math.round((Date.now() - d) / 36e5);
+    if (h < 1) return 'just now'; if (h < 24) return h + ' h ago';
+    var n = Math.round(h / 24); return n === 1 ? 'yesterday' : n + ' days ago';
+  }
+  function newsHTML(e) {
+    if (!NEWS) return '<p class="ci-sm">Loading stories…</p>';
+    var here = location.pathname, list = (NEWS[e.id] || []).filter(function (n) { return here.indexOf('/news/' + n[0] + '/') < 0; }).slice(0, 3);
+    if (!list.length) return '<p>No InvestPulse stories about ' + esc(e.n) + ' in the last two weeks.</p>';
+    return '<ul class="ci-nl">' + list.map(function (n) {
+      return '<li><a href="' + esc(BASE + 'news/' + n[0] + '/') + '">' + esc(n[1]) + '</a><span class="ci-sm">' + esc(ago(n[2])) + '</span></li>';
+    }).join('') + '</ul>';
+  }
+
   /* ---------- the bubbles ---------- */
   var pop = null, anchor = null, ent = null, live = null, tab = null;
-  var TABS = [['w', 'What they do'], ['p', 'Products'], ['hq', 'Headquarters'], ['mc', 'Market value'], ['px', 'Price']];
+  var TABS = [['w', 'What they do'], ['p', 'Products'], ['hq', 'Headquarters'], ['mc', 'Market value'], ['px', 'Price'], ['nw', 'In the news']];
   function close() {
     if (pop) pop.remove(); pop = null;
     if (anchor) anchor.classList.remove('on'); anchor = null; ent = null; tab = null;
@@ -267,6 +288,7 @@
     pop.querySelector('.ci-x').addEventListener('click', close);
     pop.querySelectorAll('.ci-chip').forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.t); }); });
     live = null;
+    if (!NEWS) loadNews().then(function () { if (ent === e && tab === 'nw') show('nw', true); });
     if (needsLive(e)) lookup(e).then(function (o) { if (ent === e) { live = o; if (tab) show(tab, true); } });
   }
   function show(t, keep) {
@@ -280,6 +302,7 @@
     else if (t === 'hq') { var q = from('hq'); h = q ? '<p class="ci-big">' + esc(q) + '</p>' : (lv === undefined ? wait : none); }
     else if (t === 'mc') h = mcapHTML(e, lv);
     else if (t === 'px') h = priceHTML(e);
+    else if (t === 'nw') h = newsHTML(e);
     if (lv && !e[t] && t !== 'px' && t !== 'mc' && lv[t]) h += '<span class="ci-sm">Source: Wikipedia / Wikidata</span>';
     body.hidden = false; body.innerHTML = h; if (!keep) body.style.animation = 'none', body.offsetHeight, body.style.animation = '';
     place();

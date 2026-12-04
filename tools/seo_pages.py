@@ -193,7 +193,7 @@ def foot(depth, cur="stock"):
 <footer class="band"><div class="in"><p><b>Aggregated analyst ratings for information only — not investment advice.</b><br>Data may be delayed, incomplete or contain errors. Ratings are third-party analyst opinions.</p>
 <nav aria-label="Legal"><a href="{r}news/">News archive</a><a href="{r}stock/">Stock pages</a><a href="{r}about/">About</a><a href="{r}contact/">Contact us</a><a href="{r}rss.xml">RSS feed</a><a href="{r}impressum.html">Impressum</a><a href="{r}datenschutz.html">Privacy</a></nav></div></footer>
 <nav class="bbar" aria-label="Sections"><a href="{r}#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>Home</a><a href="{r}news/"{a_n}><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/></svg>Business News</a><a href="{r}#us"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l5-6 4 4 8-9"/><path d="M14 6h6v6"/></svg>Markets</a><a href="{r}#screener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M8 11h6M11 8v6"/></svg>Explorer</a><a href="{r}stock/"{a_s}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>Stock pages</a></nav>
-<script src="{r}assets/company-info.js?v=3" defer></script>
+<script src="{r}assets/company-info.js?v=4" defer></script>
 </body>
 </html>
 """
@@ -341,6 +341,41 @@ def write_company_prices(data, outdir):
     doc = {"t": day.get("label", ""), "s": out}
     with open(os.path.join(outdir, "assets", "company-prices.json"), "w", encoding="utf-8") as f:
         json.dump(doc, f, ensure_ascii=False, separators=(",", ":"))
+    write_company_news(data, outdir)
+
+
+def write_company_news(data, outdir):
+    """Latest InvestPulse stories naming each company, for the "In the news" bubble."""
+    path = os.path.join(outdir, "assets", "companies.json")
+    if not os.path.exists(path):
+        return
+    comp = json.load(open(path, encoding="utf-8")).get("c", [])
+    alias = {}
+    for c in comp:
+        for a in c.get("a") or [c.get("n")]:
+            if a and len(a) > 1:
+                alias.setdefault(a, c["id"])
+    if not alias:
+        return
+    names = sorted(alias, key=len, reverse=True)
+    rx = re.compile(r"(?<![\w&\u00C0-\u024F])(" + "|".join(re.escape(a) for a in names) + r")(?![\w&\u00C0-\u024F])")
+    tk = {f'{c["k"]}': c["id"] for c in comp if c.get("k")}
+    news = sorted([n for n in (data.get("news") or []) if n.get("id") and n.get("h")], key=lambda n: n.get("t", ""), reverse=True)
+    out = {}
+    for n in news:
+        ids = set()
+        for m in rx.finditer(" ".join([n.get("h", ""), n.get("s", ""), n.get("w", "")])):
+            ids.add(alias[m.group(1)])
+        for pair in n.get("tk") or []:
+            k = f"{pair[0]}:{pair[1]}"
+            if k in tk:
+                ids.add(tk[k])
+        for i in ids:
+            lst = out.setdefault(i, [])
+            if len(lst) < 4:
+                lst.append([n["id"], n["h"], n.get("t", "")])
+    with open(os.path.join(outdir, "assets", "company-news.json"), "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
 
 
 def generate(page_html, outdir):
