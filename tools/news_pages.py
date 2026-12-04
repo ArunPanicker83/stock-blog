@@ -246,13 +246,13 @@ def generate_news(data, outdir, H):
                              "logo": {"@type": "ImageObject", "url": SITE + "icons/icon-512.png"}},
                "mainEntityOfPage": url, "isBasedOn": n.get("u")},
               {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
-                  {"@type": "ListItem", "position": 1, "name": "News", "item": SITE + "news/"},
+                  {"@type": "ListItem", "position": 1, "name": "Business News", "item": SITE + "news/"},
                   {"@type": "ListItem", "position": 2, "name": reg, "item": f"{SITE}news/{n.get('r')}/"},
                   {"@type": "ListItem", "position": 3, "name": n["h"][:110], "item": url}]}]
         extra = (f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n'
                  f'<meta property="article:published_time" content="{esc(n["t"])}">\n<meta property="article:section" content="{esc(sec)}">\n')
         o = [H.head(f'{n["h"]} · {BRAND}', desc, url, 2, extra, image=img_url(n), og_type="article")]
-        o.append(f'<p class="crumbs"><a href="../">News</a> › <a href="../{esc(n.get("r"))}/">{esc(reg)}</a> › <a href="../{esc(n.get("sec"))}/">{esc(sec)}</a></p>')
+        o.append(f'<p class="crumbs"><a href="../">Business News</a> › <a href="../{esc(n.get("r"))}/">{esc(reg)}</a> › <a href="../{esc(n.get("sec"))}/">{esc(sec)}</a></p>')
         o.append(f'<article class="story"><h1>{esc(n["h"])}</h1>')
         o.append(f'<p class="when">Published {esc(nice(n["t"]))} · Source: {esc(n.get("src", ""))}</p>')
         o.append(f'<div class="meta"><a class="tag" href="../{esc(n.get("r"))}/">{esc(reg)}</a><a class="tag" href="../{esc(n.get("sec"))}/">{esc(sec)}</a>'
@@ -293,7 +293,7 @@ u.onend=u.onerror=function(){b.textContent='\u25B6 Listen';};speechSynthesis.spe
     def hub(rel, title, h1, desc, items, depth, current):
         o = [H.head(f"{title} · {BRAND}", desc, SITE + rel + "/", depth)]
         r = "../" * depth
-        o.append(f'<p class="crumbs"><a href="{r}">Home</a> › <a href="{r}news/">News</a></p><h1>{esc(h1)}</h1>'
+        o.append(f'<p class="crumbs"><a href="{r}">Home</a> › <a href="{r}news/">Business News</a></p><h1>{esc(h1)}</h1>'
                  f'<p class="muted">{len(items)} stories from the last {WINDOW_DAYS} days, summarised in plain English with a link to every source.</p>')
         o.append(chips(depth, current))
         o.append(listing(items, depth) if items else '<p class="muted">No stories in the last 15 days.</p>')
