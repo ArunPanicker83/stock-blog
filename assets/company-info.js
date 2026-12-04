@@ -1,5 +1,5 @@
 /* InvestPulse company info bubbles.
-   Company names on the page get a faint dotted underline. Tapping one shows a small "More info" pill;
+   Company names on the page get a small sparkle badge. Tapping one shows a small "More info" pill;
    tapping that opens five bubbles: What they do, Products, Headquarters, Market value and Price.
    Facts come from /assets/companies.json (kept up to date with the news). Prices come from the
    page's own data (home page) or /assets/company-prices.json (other pages). If a company has no
@@ -22,8 +22,12 @@
 
   /* ---------- styles ---------- */
   var css = '' +
-    '.ci-n{text-decoration:underline dotted;text-decoration-color:color-mix(in srgb,var(--accent,#4f46e5) 55%,transparent);text-decoration-thickness:1.5px;text-underline-offset:3px;cursor:pointer;border-radius:3px;-webkit-tap-highlight-color:transparent}' +
-    '.ci-n:hover,.ci-n:focus-visible,.ci-n.on{background:color-mix(in srgb,var(--accent,#4f46e5) 12%,transparent);outline:none}' +
+    '.ci-n{cursor:pointer;border-radius:4px;white-space:nowrap;-webkit-tap-highlight-color:transparent}' +
+    '.ci-n:after{content:"";display:inline-block;width:.66em;height:.66em;margin-left:.12em;vertical-align:.5em;border-radius:50%;background:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Cpath fill=%27%23fff%27 d=%27M12 3.5l2.1 6.4 6.4 2.1-6.4 2.1L12 20.5l-2.1-6.4L3.5 12l6.4-2.1z%27/%3E%3C/svg%3E") center/72% no-repeat,linear-gradient(135deg,#6366f1,#14b8a6);box-shadow:0 1px 3px rgba(79,70,229,.35);transition:transform .2s}' +
+    '.ci-n.ci-new:after{animation:ciGlow 1.6s ease-out 1}' +
+    '.ci-n:hover:after,.ci-n:focus-visible:after,.ci-n.on:after{transform:scale(1.18) rotate(20deg)}' +
+    '.ci-n:hover,.ci-n:focus-visible,.ci-n.on{background:color-mix(in srgb,var(--accent,#4f46e5) 10%,transparent);outline:none}' +
+    '@keyframes ciGlow{0%{transform:scale(.4);opacity:0}45%{transform:scale(1.25) rotate(30deg);opacity:1;box-shadow:0 0 0 4px rgba(99,102,241,.25)}100%{transform:none;box-shadow:0 1px 3px rgba(79,70,229,.35)}}' +
     '.ci-pop{position:fixed;z-index:2147483000;font:14px/1.45 "Inter",system-ui,sans-serif;color:var(--ink,#0b0f1a);max-width:min(340px,calc(100vw - 20px))}' +
     '.ci-pill{position:relative;display:inline-flex;align-items:center;gap:6px;border:0;border-radius:999px;padding:7px 13px;font:600 13px/1 "Inter",system-ui,sans-serif;color:#fff;background:linear-gradient(135deg,#6366f1,#14b8a6);box-shadow:0 6px 18px rgba(15,20,50,.28);cursor:pointer;animation:ciIn .16s ease-out}' +
     '.ci-pill:after{content:"";position:absolute;left:var(--ax,24px);width:10px;height:10px;background:#3d8fb5;transform:rotate(45deg);z-index:-1}' +
@@ -40,7 +44,7 @@
     '.ci-body a{font-weight:600}' +
     '@keyframes ciIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}' +
     '@keyframes ciChip{to{opacity:1;transform:none}}' +
-    '@media (prefers-reduced-motion:reduce){.ci-pill,.ci-card,.ci-body{animation:none}.ci-chip{animation:none;opacity:1;transform:none}}';
+    '@media (prefers-reduced-motion:reduce){.ci-n:after{animation:none!important;transition:none}.ci-pill,.ci-card,.ci-body{animation:none}.ci-chip{animation:none;opacity:1;transform:none}}';
   var st = document.createElement('style'); st.textContent = css; (document.head || document.documentElement).appendChild(st);
 
   /* ---------- data ---------- */
@@ -96,11 +100,12 @@
       used.add(id);
       if (!frag) frag = document.createDocumentFragment();
       if (m.index > last) frag.appendChild(document.createTextNode(s.slice(last, m.index)));
-      var sp = document.createElement('span');
-      sp.className = 'ci-n'; sp.textContent = m[1]; sp.dataset.ci = id;
+      var sp = document.createElement('span'), txt = m[1], poss = s.slice(m.index + txt.length).match(/^['\u2019]s\b/);
+      if (poss) { txt += poss[0]; RX.lastIndex += poss[0].length; }
+      sp.className = 'ci-n ci-new'; sp.textContent = txt; sp.dataset.ci = id;
       sp.setAttribute('role', 'button'); sp.setAttribute('tabindex', '0');
       sp.setAttribute('aria-label', m[1] + ': more company info');
-      frag.appendChild(sp); last = m.index + m[1].length;
+      frag.appendChild(sp); last = m.index + txt.length;
     }
     if (!frag) return;
     if (last < s.length) frag.appendChild(document.createTextNode(s.slice(last)));
