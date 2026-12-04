@@ -12,9 +12,10 @@
     var s = document.currentScript && document.currentScript.src;
     try { return s ? new URL('..', s).href : '/'; } catch (_) { return '/'; }
   })();
-  var DB = null, BYID = {}, RX = null, ALIAS = {}, PRICES = {}, PRICE_T = '';
-  var SKIP = 'script,style,noscript,textarea,input,select,option,button,a,h1,nav,header,footer,label,code,pre,svg,iframe,dialog,[contenteditable],[data-noci],.ci-n,.ci-pop,.bbar,.brand,.scrbox,thead,th';
-  var LINKOK = '.ni h3,.tli,.nhl,[data-ci-ok]';
+  var DB = null, BYID = {}, RX = null, RX2 = null, ALIAS = {}, PRICES = {}, PRICE_T = '';
+  var SKIP = 'script,style,noscript,textarea,input,select,option,button,a,h1,nav,header,footer,label,code,pre,svg,iframe,dialog,[contenteditable],[data-noci],.ci-n,.ci-pop,.bbar,.brand,.scrbox,thead,th,.rcr .w';
+  var LINKOK = '.ni h3,.tli,.nhl,.mrw,.rcr,[data-open],[data-ci-ok]';
+  var STOCKEL = '[data-open],.mrw,.rcr,article.card,td';
   var BLOCK = 'article,li,tr,.ni,.card,p,dd,blockquote,figcaption,section';
 
   function esc(v) { return String(v == null ? '' : v).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -61,21 +62,26 @@
   }
   function getJSON(u) { return fetch(u, { credentials: 'omit' }).then(function (r) { if (!r.ok) throw r.status; return r.json(); }); }
 
+  function mk(names) {
+    names = names.slice().sort(function (a, b) { return b.length - a.length; });
+    try { return new RegExp('(?<![\\w&\\u00C0-\\u024F])(' + names.map(reEsc).join('|') + ')(?![\\w&\\u00C0-\\u024F])', 'g'); }
+    catch (_) { return new RegExp('\\b(' + names.map(reEsc).join('|') + ')\\b', 'g'); }
+  }
   function init(doc) {
     DB = doc; var names = [];
     (doc.c || []).forEach(function (e) {
       BYID[e.id] = e;
       (e.a || [e.n]).forEach(function (a) { if (a && a.length > 1 && !ALIAS[a]) { ALIAS[a] = e.id; names.push(a); } });
     });
-    names.sort(function (a, b) { return b.length - a.length; });
-    try { RX = new RegExp('(?<![\\w&\\u00C0-\\u024F])(' + names.map(reEsc).join('|') + ')(?![\\w&\\u00C0-\\u024F])', 'g'); }
-    catch (_) { RX = new RegExp('\\b(' + names.map(reEsc).join('|') + ')\\b', 'g'); }
+    var names2 = names.slice();
+    (doc.c || []).forEach(function (e) { (e.a2 || []).forEach(function (a) { if (!ALIAS[a]) { ALIAS[a] = e.id; names2.push(a); } }); });
+    RX = mk(names); RX2 = mk(names2);
     scan(document.body); observe();
   }
 
   /* ---------- finding names on the page ---------- */
   var seen = new WeakMap();
-  function blockOf(n) { var e = n.parentElement; if (!e) return null; return e.closest('.ni,.tli,article.card,li,tr') || (document.getElementById('views') ? e.closest(BLOCK) : e.closest('main')) || e; }
+  function blockOf(n) { var e = n.parentElement; if (!e) return null; return e.closest('.ni,.tli,.mrw,.rcr,article.card,li,tr') || (document.getElementById('views') ? e.closest(BLOCK) : e.closest('main')) || e; }
   function scan(root) {
     if (!RX || !root) return;
     var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
@@ -83,14 +89,16 @@
         if (!t.nodeValue || t.nodeValue.length < 2) return NodeFilter.FILTER_REJECT;
         var p = t.parentElement; if (!p) return NodeFilter.FILTER_REJECT;
         var sk = p.closest(SKIP);
-        if (sk && !(sk.tagName === 'A' && sk.closest(LINKOK) && !sk.parentElement.closest(SKIP))) return NodeFilter.FILTER_REJECT;
+        if (sk && !((sk.tagName === 'A' || sk.tagName === 'BUTTON') && sk.closest(LINKOK) && !sk.parentElement.closest(SKIP))) return NodeFilter.FILTER_REJECT;
         return NodeFilter.FILTER_ACCEPT;
       }
     });
     var list = [], t; while ((t = w.nextNode())) list.push(t);
     list.forEach(wrap);
   }
+  function RX1() { return RX; }
   function wrap(t) {
+    var RX = t.parentElement.closest(STOCKEL) ? RX2 : RX1();
     var s = t.nodeValue; RX.lastIndex = 0; if (!RX.test(s)) return;
     var b = blockOf(t); if (!b) return;
     var used = seen.get(b); if (!used) { used = new Set(); seen.set(b, used); }
