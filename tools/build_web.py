@@ -219,6 +219,8 @@ def build(src, dst):
     s = must_replace(s, "</body>", SCREENER_JS + "\n</body>", "body end") if "</body>" in s else s + SCREENER_JS
     s = must_replace(s, "</body>", INSTALL_JS + "\n</body>", "body end (install)") if "</body>" in s else s + INSTALL_JS
     s = add_fallback(s)
+    if "assets/company-info.js" not in s:  # company info bubbles (assets/company-info.js + assets/companies.json)
+        s = must_replace(s, "</body>", '<script src="/assets/company-info.js" defer></script>\n</body>', "body end (company info)")
 
     if "fonts.googleapis" in s or "s2/favicons" in s:
         sys.exit("build_web: a Google resource is still referenced")
