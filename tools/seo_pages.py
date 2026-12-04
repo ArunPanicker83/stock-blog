@@ -22,8 +22,8 @@ import news_pages  # noqa: E402
 
 SITE = "https://investpulse.uk/"
 BRAND = "InvestPulse"
-EXN = {"us": "NASDAQ", "uk": "LSE", "in": "NSE/BSE"}
-EXFULL = {"us": "NASDAQ (US)", "uk": "London Stock Exchange (UK)", "in": "NSE/BSE (India)"}
+EXN = {"us": "NASDAQ", "uk": "LSE", "de": "XETRA", "in": "NSE/BSE"}
+EXFULL = {"us": "NASDAQ (US)", "uk": "London Stock Exchange (UK)", "de": "Deutsche Börse Xetra (Germany)", "in": "NSE/BSE (India)"}
 CN = {"SB": "Strong Buy", "B": "Buy", "H": "Hold", "S": "Sell"}
 HL = ["1 day", "1 week", "1 month", "6 months", "1 year"]
 
@@ -312,12 +312,12 @@ def stock_page(k, latest, hist, today, news=()):
 
 
 def directory(latest, today):
-    title = f"Stock pages: analyst ratings for NASDAQ, LSE and NSE/BSE stocks · {BRAND}"
-    desc = "Analyst consensus, price targets and price history for the largest NASDAQ, London Stock Exchange and NSE/BSE stocks. Updated every weekday."
+    title = f"Stock pages: analyst ratings for NASDAQ, LSE, XETRA and NSE/BSE stocks · {BRAND}"
+    desc = "Analyst consensus, price targets and price history for the largest NASDAQ, London Stock Exchange, Xetra (DAX) and NSE/BSE stocks. Updated every weekday."
     o = [head(title, desc, SITE + "stock/", 1)]
     o.append('<p class="crumbs"><a href="../">Markets</a> › Stock pages</p><h1>Stock pages</h1>')
     o.append(f'<p class="muted">{sum(1 for v in latest.values() if v[0] is today)} stocks covered today · {esc(today.get("label", today["date"]))}</p><div class="dir">')
-    for mid in ("us", "uk", "in"):
+    for mid in ("us", "uk", "de", "in"):
         items = sorted([(k, v) for k, v in latest.items() if k[0] == mid], key=lambda kv: kv[1][2]["n"].lower())
         if not items:
             continue

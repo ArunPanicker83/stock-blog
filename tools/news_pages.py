@@ -55,6 +55,7 @@ NEWS_CSS = """
 
 
 SUBM = {"us": ["stocks", "investing", "wallstreetbets"], "uk": ["UKInvesting", "investing", "stocks"],
+        "de": ["Finanzen", "eupersonalfinance", "investing"],
         "in": ["IndianStockMarket", "IndiaInvestments", "IndianStreetBets"]}
 SUBR = {"india": SUBM["in"], "americas": SUBM["us"], "europe": ["UKInvesting", "eupersonalfinance", "investing"],
         "apac": ["investing", "stocks", "economics"], "mea": ["investing", "economics", "worldnews"],
