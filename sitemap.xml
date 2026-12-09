@@ -292,6 +292,7 @@
 <url><loc>https://investpulse.uk/news/health/</loc><lastmod>2026-12-09</lastmod><changefreq>hourly</changefreq><priority>0.7</priority></url>
 <url><loc>https://investpulse.uk/news/consumer/</loc><lastmod>2026-12-09</lastmod><changefreq>hourly</changefreq><priority>0.7</priority></url>
 <url><loc>https://investpulse.uk/news/industrials/</loc><lastmod>2026-12-09</lastmod><changefreq>hourly</changefreq><priority>0.7</priority></url>
+<url><loc>https://investpulse.uk/news/2026-12-09/</loc><lastmod>2026-12-09</lastmod><changefreq>daily</changefreq><priority>0.5</priority></url>
 <url><loc>https://investpulse.uk/news/2026-12-08/</loc><lastmod>2026-12-08</lastmod><changefreq>daily</changefreq><priority>0.5</priority></url>
 <url><loc>https://investpulse.uk/news/2026-12-07/</loc><lastmod>2026-12-07</lastmod><changefreq>daily</changefreq><priority>0.5</priority></url>
 <url><loc>https://investpulse.uk/news/2026-12-06/</loc><lastmod>2026-12-06</lastmod><changefreq>daily</changefreq><priority>0.5</priority></url>
@@ -752,12 +753,14 @@
 <url><loc>https://investpulse.uk/news/n20261208-ftse-retailers-moonpig/</loc><lastmod>2026-12-08</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
 <url><loc>https://investpulse.uk/news/n20261208-german-industrial-output-october/</loc><lastmod>2026-12-08</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
 <url><loc>https://investpulse.uk/news/n20261208-gold-steady-before-fed/</loc><lastmod>2026-12-08</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+<url><loc>https://investpulse.uk/news/n20261208-houthi-drone-saudi-gas/</loc><lastmod>2026-12-08</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
 <url><loc>https://investpulse.uk/news/n20261208-iata-airline-profits-2027/</loc><lastmod>2026-12-08</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
 <url><loc>https://investpulse.uk/news/n20261208-india-us-trade-deal-goyal/</loc><lastmod>2026-12-08</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
 <url><loc>https://investpulse.uk/news/n20261208-ipsen-dysport-migraine/</loc><lastmod>2026-12-08</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
 <url><loc>https://investpulse.uk/news/n20261208-japan-gdp-revised-down/</loc><lastmod>2026-12-08</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
 <url><loc>https://investpulse.uk/news/n20261208-jnj-2027-outlook/</loc><lastmod>2026-12-08</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
 <url><loc>https://investpulse.uk/news/n20261208-kenya-court-us-health-deal/</loc><lastmod>2026-12-08</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+<url><loc>https://investpulse.uk/news/n20261208-lululemon-exits-footwear/</loc><lastmod>2026-12-08</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
 <url><loc>https://investpulse.uk/news/n20261208-microsoft-ai-safety-law/</loc><lastmod>2026-12-08</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
 <url><loc>https://investpulse.uk/news/n20261208-northern-star-rejects-gold-fields/</loc><lastmod>2026-12-08</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
 <url><loc>https://investpulse.uk/news/n20261208-oil-fourth-daily-fall/</loc><lastmod>2026-12-08</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -771,6 +774,7 @@
 <url><loc>https://investpulse.uk/news/n20261208-societe-generale-leads-french-banks/</loc><lastmod>2026-12-08</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
 <url><loc>https://investpulse.uk/news/n20261208-softbank-nikkei-kospi-close/</loc><lastmod>2026-12-08</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
 <url><loc>https://investpulse.uk/news/n20261208-stellantis-below-3-euros/</loc><lastmod>2026-12-08</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+<url><loc>https://investpulse.uk/news/n20261208-synopsys-strong-2027-outlook/</loc><lastmod>2026-12-08</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
 <url><loc>https://investpulse.uk/news/n20261208-taiwan-stabilisation-fund/</loc><lastmod>2026-12-08</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
 <url><loc>https://investpulse.uk/news/n20261208-thyssenkrupp-weak-outlook/</loc><lastmod>2026-12-08</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
 <url><loc>https://investpulse.uk/news/n20261208-tsmc-samsung-china-car-chips/</loc><lastmod>2026-12-08</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -784,4 +788,15 @@
 <url><loc>https://investpulse.uk/news/n20261208-wall-street-midday-steady/</loc><lastmod>2026-12-08</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
 <url><loc>https://investpulse.uk/news/n20261208-wockhardt-ransomware/</loc><lastmod>2026-12-08</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
 <url><loc>https://investpulse.uk/news/n20261208-woolworths-online-shutdown/</loc><lastmod>2026-12-08</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+<url><loc>https://investpulse.uk/news/n20261209-asian-shares-chip-slide/</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+<url><loc>https://investpulse.uk/news/n20261209-china-cpi-ppi-november/</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+<url><loc>https://investpulse.uk/news/n20261209-godrej-properties-telangana/</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+<url><loc>https://investpulse.uk/news/n20261209-goldman-gulf-oil-exports/</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+<url><loc>https://investpulse.uk/news/n20261209-oil-dips-api-stockpiles/</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+<url><loc>https://investpulse.uk/news/n20261209-rbnz-hikes-to-3pct/</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+<url><loc>https://investpulse.uk/news/n20261209-samsung-buys-modexus/</loc><lastmod>2026-12-08</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+<url><loc>https://investpulse.uk/news/n20261209-sensex-opens-higher/</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+<url><loc>https://investpulse.uk/news/n20261209-stanchart-gulf-growth/</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+<url><loc>https://investpulse.uk/news/n20261209-tui-dividend-2027-outlook/</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+<url><loc>https://investpulse.uk/news/n20261209-wall-street-close-microsoft/</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
 </urlset>
